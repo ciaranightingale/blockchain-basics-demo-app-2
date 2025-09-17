@@ -115,8 +115,6 @@ function DecentralizedTab({
         name: newValidatorName,
         stake: newValidatorStake,
         isActive: true,
-        isMalicious: false,
-        slashingRisk: 0,
         rewards: 0,
         uptime: 100
       };
@@ -196,109 +194,7 @@ function DecentralizedTab({
     }, 100);
   };
 
-  const handleMaliciousVote = (validatorName: string, voteType: 'approve' | 'reject') => {
-    handleVoteBlock(validatorName, voteType);
-  };
 
-  // Track when blocks are finalized to handle slashing
-  const [processedBlocks, setProcessedBlocks] = useState<Set<number>>(new Set());
-  const [lastVotes, setLastVotes] = useState<Record<string, any>>({});
-  
-  // Capture votes before they get cleared
-  useEffect(() => {
-    if (Object.keys(validatorVotes).length > 0) {
-      setLastVotes({ ...validatorVotes });
-    }
-  }, [validatorVotes]);
-  
-  useEffect(() => {
-    if (blockchain.length === 0) return;
-    
-    const latestBlock = blockchain[blockchain.length - 1];
-    
-    // Only process if this is a new block we haven't seen before
-    if (latestBlock.finalized && !processedBlocks.has(latestBlock.block)) {
-      setProcessedBlocks(prev => new Set([...prev, latestBlock.block]));
-      
-      // Check if any malicious validators participated in this block's consensus
-      const handleSlashing = () => {
-        const allVotes = Object.values(lastVotes || {});
-        
-        const maliciousVotes = allVotes.filter(vote => {
-          const voter = validators.find(v => v.name === vote?.validatorName);
-          return voter?.isMalicious && vote !== null;
-        });
-        
-        // Only slash if malicious validators actually voted
-        if (maliciousVotes.length === 0) return;
-        
-        // Check for coordinated attack (multiple malicious validators voting the same way)
-        const maliciousApproveVotes = maliciousVotes.filter(v => v.voteType === 'approve');
-        const maliciousRejectVotes = maliciousVotes.filter(v => v.voteType === 'reject');
-        const isCoordinatedAttack = maliciousApproveVotes.length > 1 || maliciousRejectVotes.length > 1;
-        
-        if (isCoordinatedAttack) {
-          // Slash all malicious validators who voted the same way 100%
-          const coordAttackValidators = isCoordinatedAttack ? 
-            (maliciousApproveVotes.length > 1 ? maliciousApproveVotes : maliciousRejectVotes) : [];
-            
-          const updatedValidators = validators.map(v => {
-            const isInCoordAttack = coordAttackValidators.some(vote => vote.validatorName === v.name);
-            if (isInCoordAttack) {
-              return { ...v, stake: 0, isActive: false };
-            }
-            return v;
-          });
-          setValidators(updatedValidators);
-          
-          const maliciousNames = coordAttackValidators.map(v => v.validatorName).join(', ');
-          setTimeout(() => {
-            showError(
-              `Coordinated attack detected! All participating malicious validators slashed 100% of their stake and deactivated.\n\nMalicious validators: ${maliciousNames}\n\nTotal validators slashed: ${coordAttackValidators.length}`,
-              'Coordinated Attack Slashing'
-            );
-          }, 500);
-        } else {
-          // Slash individual malicious validators 50%
-          const updatedValidators = validators.map(v => {
-            const maliciousVote = maliciousVotes.find(vote => vote.validatorName === v.name);
-            if (maliciousVote) {
-              const newStake = Math.max(0, v.stake * 0.5);
-              const willBeDeactivated = newStake < 32;
-              return { ...v, stake: newStake, isActive: !willBeDeactivated && v.isActive };
-            }
-            return v;
-          });
-          setValidators(updatedValidators);
-          
-          maliciousVotes.forEach((vote, index) => {
-            const validator = validators.find(v => v.name === vote.validatorName);
-            if (validator) {
-              const newStake = Math.max(0, validator.stake * 0.5);
-              const willBeDeactivated = newStake < 32;
-              setTimeout(() => {
-                showWarning(
-                  `Malicious validator "${vote.validatorName}" slashed 50% of stake for malicious voting!\n\nStake reduced from ${validator.stake} ETH to ${newStake} ETH${willBeDeactivated ? ' and deactivated due to insufficient stake' : ''}`,
-                  'Malicious Behavior Slashing'
-                );
-              }, 500 + (index * 1000));
-            }
-          });
-        }
-      };
-      
-      // Only trigger slashing if there were malicious votes in the consensus
-      const allVotes = Object.values(lastVotes || {});
-      const hasMaliciousVotes = allVotes.some(vote => {
-        const voter = validators.find(v => v.name === vote?.validatorName);
-        return voter?.isMalicious && vote !== null;
-      });
-      
-      if (hasMaliciousVotes) {
-        setTimeout(handleSlashing, 1000);
-      }
-    }
-  }, [blockchain, validators, lastVotes, setValidators, showError, showWarning, processedBlocks]);
 
   const handleWithdraw = (validatorName: string, amount: number) => {
     const validator = validators.find(v => v.name === validatorName);
@@ -362,7 +258,7 @@ function DecentralizedTab({
             {/* {!pendingProposal && selectedTransactions.length === 0 && ( */}
               <div className="mt-4 p-3 bg-amber-100 dark:bg-amber-900/30 rounded-lg border border-amber-300 dark:border-amber-600">
                 <div className="text-amber-800 dark:text-amber-300">
-                  <strong>Challenge:</strong> Can you also make 2/3 of validators malicious and then finalize a malicious block?
+  <strong>Challenge:</strong> Can you get 2/3 of validators to approve a block and see it finalize?
                 </div>
               </div>
             {/* )} */}
@@ -397,9 +293,7 @@ function DecentralizedTab({
                     {/* Block */}
                     <div 
                       className={`w-80 h-[28rem] flex-shrink-0 border-2 rounded-lg p-4 transition-colors relative ${
-                        block.isMalicious
-                          ? 'border-red-600 bg-red-100 dark:bg-red-900/20 dark:border-red-500 shadow-red-200 shadow-lg'
-                          : block.isValid === false
+                        block.isValid === false
                           ? 'border-red-400 bg-red-50 dark:bg-red-900/10 dark:border-red-400' 
                           : block.isValid === true
                           ? 'border-green-400 bg-green-50 dark:bg-green-900/10 dark:border-green-400' 
@@ -411,11 +305,6 @@ function DecentralizedTab({
                         <div className="flex items-center justify-between mb-2">
                           <div className="flex items-center space-x-2">
                             <span className="font-bold text-lg text-gray-900 dark:text-white">Block {block.block}</span>
-                            {block.isMalicious && (
-                              <span className="text-xs bg-red-600 text-white px-2 py-1 rounded-full font-bold">
-                                MALICIOUS
-                              </span>
-                            )}
                           </div>
                           <div className="flex flex-col items-end space-y-1">
                             <span className={`text-xs px-2 py-1 rounded-full font-medium ${
@@ -697,9 +586,7 @@ function DecentralizedTab({
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {validators.map((validator, validatorIndex) => (
                 <div key={validatorIndex} className={`border-2 rounded-lg p-4 ${
-                  validator.isMalicious 
-                    ? 'border-red-300 dark:border-red-500 bg-red-50 dark:bg-red-900/20' 
-                    : validator.isActive 
+                  validator.isActive 
                     ? 'border-green-300 dark:border-green-500 bg-green-50 dark:bg-green-900/20' 
                     : 'border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700'
                 }`}>
@@ -727,12 +614,6 @@ function DecentralizedTab({
                     Attestation Power: {validator.isActive ? ((validator.stake / validators.filter(v => v.isActive).reduce((sum, v) => sum + v.stake, 0)) * 100).toFixed(1) : '0'}%
                   </p>
                   
-                  {/* {validator.isMalicious && (
-                    <p className="text-sm text-red-600 dark:text-red-400 mb-2 font-medium">
-                      Malicious Validator
-                    </p>
-                  )} */}
-                  
                   <div className="space-y-2">
                     <button
                       onClick={() => toggleValidatorStatus(validator.name)}
@@ -746,39 +627,6 @@ function DecentralizedTab({
                       title={validator.isActive ? 'Temporarily stop validating (can reactivate later)' : validator.stake < 32 ? 'Insufficient stake - need 32 ETH minimum' : 'Start validating and earning rewards'}
                     >
                       {validator.isActive ? 'Deactivate' : validator.stake < 32 ? 'Insufficient Stake' : 'Activate'}
-                    </button>
-                    <button
-                      onClick={() => {
-                        const updatedValidators = validators.map(v => 
-                          v.name === validator.name
-                            ? { ...v, isMalicious: !v.isMalicious }
-                            : v
-                        );
-                        setValidators(updatedValidators);
-                        
-                        const newStatus = !validator.isMalicious;
-                        setTimeout(() => {
-                          if (newStatus) {
-                            showError(
-                              `${validator.name} is now marked as malicious!\n\nThis validator will participate in attacks when proposing or attesting blocks.`,
-                              'Malicious Validator'
-                            );
-                          } else {
-                            showInfo(
-                              `${validator.name} is no longer malicious.\n\nThis validator will now behave honestly.`,
-                              'Honest Validator'
-                            );
-                          }
-                        }, 100);
-                      }}
-                      className={`w-full px-3 py-2 rounded text-sm font-medium transition-colors ${
-                        validator.isMalicious 
-                          ? 'bg-red-500 hover:bg-red-600 text-white' 
-                          : 'bg-gray-500 hover:bg-gray-600 text-white'
-                      }`}
-                      title={validator.isMalicious ? 'Stop malicious behavior' : 'Make this validator malicious (for 51% attack demo)'}
-                    >
-                      {validator.isMalicious ? 'Malicious' : 'Make Malicious'}
                     </button>
                     <button
                       onClick={() => handleWithdraw(validator.name, Math.min(32, validator.stake))}
@@ -805,13 +653,13 @@ function DecentralizedTab({
                       {!validatorVotes[validator.name] ? (
                         <div className="grid grid-cols-2 gap-2">
                           <button
-                            onClick={() => handleMaliciousVote(validator.name, 'approve')}
+                            onClick={() => handleVoteBlock(validator.name, 'approve')}
                             className="py-2 px-3 text-xs font-medium rounded transition-colors bg-green-500 hover:bg-green-600 text-white"
                           >
                             YES ({validator.stake} ETH)
                           </button>
                           <button
-                            onClick={() => handleMaliciousVote(validator.name, 'reject')}
+                            onClick={() => handleVoteBlock(validator.name, 'reject')}
                             className="py-2 px-3 text-xs font-medium rounded transition-colors bg-red-500 hover:bg-red-600 text-white"
                           >
                             NO ({validator.stake} ETH)
@@ -939,8 +787,7 @@ function DecentralizedTab({
                   <div className="text-sm text-purple-800 dark:text-purple-300 space-y-1">
                     <p>• <strong>Flexible Staking</strong>: Stake 32-2048 ETH per validator</p>
                     <p>• <strong>Proportional Power</strong>: Higher stake = more attestation power</p>
-                    <p>• <strong>Economic Security</strong>: More skin in the game with higher personal slashing risk</p>
-                    <p>• <strong>Malicious Testing</strong>: Toggle validators malicious to test attack scenarios</p>
+                    <p>• <strong>Economic Security</strong>: More skin in the game means greater commitment to network</p>
                   </div>
                 </div>
                 
@@ -950,7 +797,7 @@ function DecentralizedTab({
                     <p>• <strong>Block Proposal</strong>: One validator proposes a new block</p>
                     <p>• <strong>Stake-Weighted Voting</strong>: All validators attest YES/NO with staked ETH</p>
                     <p>• <strong>2/3 Threshold</strong>: Block needs 66.7% of total staked ETH to finalize</p>
-                    <p>• <strong>Majority Attack</strong>: Attacker needs 2/3+ of all staked ETH to control consensus</p>
+                    <p>• <strong>Supermajority Rule</strong>: Requires 2/3+ of all staked ETH to finalize blocks</p>
                   </div>
                 </div>
               </div>
