@@ -516,7 +516,7 @@ const EthereumPoSDemo = () => {
     }
   };
 
-  const finalizeBlock = async (proposal: Proposal, isMalicious: boolean = false, votes?: Record<string, Vote>) => {
+  const finalizeBlock = async (proposal: Proposal, isMalicious: boolean = false, votes?: Record<string, Vote | null>) => {
     // Calculate consensus percentage based on YES votes
     const activeValidators = validators.filter(v => v.isActive);
     const totalStake = activeValidators.reduce((sum, v) => sum + v.stake, 0);
