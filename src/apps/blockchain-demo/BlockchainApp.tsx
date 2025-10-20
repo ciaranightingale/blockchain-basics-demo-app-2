@@ -475,12 +475,20 @@ const EthereumPoSDemo = () => {
     
     // Don't show individual vote toasts - only show result toasts
 
-    // Check if everyone has voted
+    console.log('Vote counting:', {
+      validatorName,
+      allVotesLength: allVotes.length,
+      activeValidatorsLength: activeValidators.length,
+      allVotes: allVotes.map(v => v.validatorName),
+      activeValidators: activeValidators.map(v => v.name)
+    });
+    
+    // Check if everyone has voted (use updatedVotes which includes the current vote)
     if (allVotes.length === activeValidators.length) {
       const requiredStake = (totalStake * 2) / 3; // 2/3 of total stake
       if (yesStake >= requiredStake) {
         // Attack detection will be shown in finalizeBlock instead
-        setTimeout(() => finalizeBlock(pendingProposal, isMajorityMalicious), 1000);
+        setTimeout(() => finalizeBlock(pendingProposal, isMajorityMalicious, updatedVotes), 1000);
       } else {
         setTimeout(() => {
           // Check if malicious validators are blocking the block
@@ -508,13 +516,22 @@ const EthereumPoSDemo = () => {
     }
   };
 
-  const finalizeBlock = async (proposal: Proposal, isMalicious: boolean = false) => {
+  const finalizeBlock = async (proposal: Proposal, isMalicious: boolean = false, votes?: Record<string, Vote | null>) => {
     // Calculate consensus percentage based on YES votes
     const activeValidators = validators.filter(v => v.isActive);
     const totalStake = activeValidators.reduce((sum, v) => sum + v.stake, 0);
-    const yesVotes = Object.values(validatorVotes).filter((v): v is Vote => v !== null && v.voteType === 'approve');
+    const votesToUse = votes || validatorVotes;
+    const yesVotes = Object.values(votesToUse).filter((v): v is Vote => v !== null && v.voteType === 'approve');
     const yesStake = yesVotes.reduce((sum, v) => sum + v.stake, 0);
     const consensusPercentage = Math.round((yesStake / totalStake) * 100);
+    
+    console.log('Consensus calculation:', {
+      totalStake,
+      yesStake,
+      consensusPercentage,
+      yesVotes: yesVotes.length,
+      activeValidators: activeValidators.length
+    });
 
     // Add the finalized block to all validator blockchains
     const newBlock = {
@@ -551,7 +568,8 @@ const EthereumPoSDemo = () => {
       attestations: consensusPercentage, // Now this is the actual consensus percentage
       finalized: true,
       isValid: true,
-      isMalicious: isMalicious
+      isMalicious: isMalicious,
+      consensusPercentage: consensusPercentage
     };
     
     setBlockchain(prev => [...prev, mainBlockchainBlock]);

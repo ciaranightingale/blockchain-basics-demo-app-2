@@ -18,6 +18,11 @@ function AppContent() {
           inspirationUrl: "https://andersbrownworth.com/blockchain/",
           inspirationText: "Inspired by Anders Brownworth's Blockchain Demo"
         };
+      case '/ecdsa':
+        return {
+          inspirationUrl: "https://blslab.xyz/",
+          inspirationText: "Inspired by the BLS Labs Demo"
+        };
       default:
         return {};
     }
