@@ -94,15 +94,19 @@ const CryptoDemoApp = () => {
     });
   };
 
+  // Track if we've already shown the completion modal
+  const [hasShownCompletion, setHasShownCompletion] = useState<boolean>(false);
+
   // Check if we should show completion modal
   useEffect(() => {
-    if (isFullyCompleted() && !showCompletionModal) {
+    if (isFullyCompleted() && !hasShownCompletion) {
       // Add a small delay for better UX
       setTimeout(() => {
         setShowCompletionModal(true);
+        setHasShownCompletion(true);
       }, 1000);
     }
-  }, [completedActions, showCompletionModal]);
+  }, [completedActions, hasShownCompletion]);
 
   const nextDemo = (): void => {
     if (currentDemo < demos.length - 1) {
