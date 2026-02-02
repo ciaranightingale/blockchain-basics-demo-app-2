@@ -43,7 +43,6 @@ export default function SignatureVerifier({ addresses }: SignatureVerifierProps)
     setVerificationResult(null);
   };
 
-
   return (
     <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8 border border-gray-200 dark:border-gray-700">
       <h2 className="text-2xl font-bold text-gray-800 dark:text-white mb-4">
@@ -98,34 +97,33 @@ export default function SignatureVerifier({ addresses }: SignatureVerifierProps)
           </div>
 
           <div className="space-y-4">
-          <label className="block text-sm font-medium text-blue-600 dark:text-blue-400">
-            Original Message:
-          </label>
-          <textarea
+            <label className="block text-sm font-medium text-blue-600 dark:text-blue-400">
+              Original Message:
+            </label>
+            <textarea
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             className="w-full p-4 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-transparent text-gray-700 dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
             rows={4}
             placeholder="Enter the original message that was signed..."
-          />
-        </div>
+            />
+          </div>
 
-        <div className="space-y-4">
-          <label className="block text-sm font-medium text-blue-600 dark:text-blue-400">
-            Signature:
-          </label>
-          <input
+          <div className="space-y-4">
+            <label className="block text-sm font-medium text-blue-600 dark:text-blue-400">
+              Signature:
+            </label>
+            <input
             type="text"
             value={signature}
             onChange={(e) => setSignature(e.target.value)}
             className="w-full p-4 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-transparent font-mono text-sm text-gray-700 dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
             placeholder="Enter the signature to verify..."
-          />
-        </div>
+            />
+          </div>
 
-
-        <div className="flex gap-2">
-          <button
+          <div className="flex gap-2">
+            <button
             onClick={handleVerify}
             disabled={!message || !signature || !selectedAddressId || isVerifying}
             className="flex-1 bg-blue-500 hover:bg-blue-600 dark:bg-blue-600 dark:hover:bg-blue-700 text-white font-medium py-3 px-6 rounded-md transition-colors duration-200 border border-blue-500 hover:border-blue-600 dark:border-blue-600 dark:hover:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:ring-offset-2 dark:focus:ring-offset-gray-800 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-blue-500 disabled:hover:border-blue-500 dark:disabled:hover:bg-blue-600 dark:disabled:hover:border-blue-600"
@@ -137,10 +135,10 @@ export default function SignatureVerifier({ addresses }: SignatureVerifierProps)
             className="bg-gray-500 hover:bg-gray-600 dark:bg-gray-600 dark:hover:bg-gray-700 text-white font-medium py-3 px-6 rounded-md transition-colors duration-200 border border-gray-500 hover:border-gray-600 dark:border-gray-600 dark:hover:border-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-500 dark:focus:ring-gray-400 focus:ring-offset-2 dark:focus:ring-offset-gray-800"
           >
             Reset
-          </button>
-        </div>
+            </button>
+          </div>
 
-        {verificationResult !== null && (
+          {verificationResult !== null && (
           <div className={`p-4 rounded-lg border-2 ${
             verificationResult 
               ? 'bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800 text-green-700 dark:text-green-300' 
@@ -168,9 +166,9 @@ export default function SignatureVerifier({ addresses }: SignatureVerifierProps)
               </div>
             </div>
           </div>
-        )}
+          )}
 
-        <div className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg border border-gray-200 dark:border-gray-600">
+          <div className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg border border-gray-200 dark:border-gray-600">
           <div className="flex items-start gap-3">
             <div className="w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0">
               <span className="text-white text-sm font-bold">i</span>
@@ -185,9 +183,9 @@ export default function SignatureVerifier({ addresses }: SignatureVerifierProps)
               </ul>
             </div>
           </div>
+          </div>
         </div>
-      </div>
-    )}
+      )}
     </div>
   );
 }

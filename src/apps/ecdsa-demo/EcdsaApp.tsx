@@ -34,7 +34,6 @@ function App() {
 
   const handleSeedPhraseGenerated = (phrase: string) => {
     setSeedPhrase(phrase);
-    // Reset everything when a new seed phrase is generated
     setPrivateKeys([]);
     setPublicKeys([]);
     setAddresses([]);
@@ -42,7 +41,6 @@ function App() {
 
   const handlePrivateKeysChange = (keys: PrivateKey[]) => {
     setPrivateKeys(keys);
-    // Reset public keys when private keys change (new accounts added/removed)
     setPublicKeys(publicKeys.filter(pk => keys.some(privKey => privKey.id === pk.privateKeyId)));
   };
 
