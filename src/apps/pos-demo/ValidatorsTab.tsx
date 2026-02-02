@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
-import { useToast } from './Toast';
+import { useToast } from './components/Toast';
 
-interface DecentralizedTabProps {
+interface ValidatorsTabProps {
   currentTab: string;
   validators: any[];
   setValidators: (validators: any[]) => void;
@@ -21,7 +21,7 @@ interface DecentralizedTabProps {
   handleValidateBlock: (blockIndex: number) => void;
 }
 
-function DecentralizedTab({ 
+function ValidatorsTab({ 
   currentTab, 
   validators, 
   setValidators,
@@ -39,7 +39,7 @@ function DecentralizedTab({
   calculateHash,
   handleDataChange,
   handleValidateBlock
-}: DecentralizedTabProps) {
+}: ValidatorsTabProps) {
   const { showSuccess, showError, showInfo, showWarning } = useToast();
   const [newValidatorName, setNewValidatorName] = useState('');
   const [newValidatorStake, setNewValidatorStake] = useState(32);
@@ -255,13 +255,11 @@ function DecentralizedTab({
                 </div>
               </div>
             </div>
-            {/* {!pendingProposal && selectedTransactions.length === 0 && ( */}
               <div className="mt-4 p-3 bg-amber-100 dark:bg-amber-900/30 rounded-lg border border-amber-300 dark:border-amber-600">
                 <div className="text-amber-800 dark:text-amber-300">
-  <strong>Challenge:</strong> Can you get 2/3 of validators to approve a block and see it finalize?
+                  <strong>Challenge:</strong> Can you get 2/3 of validators to approve a block and see it finalize?
                 </div>
               </div>
-            {/* )} */}
             {pendingProposal && (
               <div className="mt-4 p-3 bg-amber-100 dark:bg-amber-900/30 rounded-lg border border-amber-300 dark:border-amber-600">
                 <div className="text-amber-800 dark:text-amber-300">
@@ -432,9 +430,6 @@ function DecentralizedTab({
                             </option>
                           ))}
                         </select>
-                        {/* <div className="text-xs text-orange-700 dark:text-orange-300 mt-1">
-                          Selected: 
-                        </div> */}
                       </div>
 
                       {/* Transaction Selection */}
@@ -500,7 +495,6 @@ function DecentralizedTab({
                                 : 'Sign & Propose Block'
                               }
                             </button>
-                            {selectedTransactions.length === 0}
                           </div>
                         </div>
                       </div>
@@ -814,4 +808,4 @@ function DecentralizedTab({
   );
 }
 
-export default DecentralizedTab;
+export default ValidatorsTab;

@@ -112,32 +112,6 @@ function BlockSigningTab({
                     className="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500 text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                   />
                 </div>
-                
-                {/* <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                    Block proposer:
-                  </label>
-                  <input
-                    type="text"
-                    value="You!"
-                    onChange={(e) => setBlockData(prev => ({ ...prev, validator: e.target.value }))}
-                    className="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500 text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
-                  />
-                </div> */}
-                
-                {/* <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                    Timestamp:
-                  </label>
-                  <input
-                    type="number"
-                    value={blockData.timestamp}
-                    onChange={(e) => setBlockData(prev => ({ ...prev, timestamp: parseInt(e.target.value) || Date.now() }))}
-                    className="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500 text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
-                  />
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">{new Date(blockData.timestamp).toLocaleString()}</p>
-                </div> */}
-                
               </div>
             </div>
 
