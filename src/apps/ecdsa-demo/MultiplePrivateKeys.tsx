@@ -27,10 +27,7 @@ export default function MultiplePrivateKeys({
 
     try {
       const nextIndex = privateKeys.length;
-      // Use BIP44 derivation path for Ethereum: m/44'/60'/0'/0/index
       const derivationPath = `m/44'/60'/0'/0/${nextIndex}`;
-
-      // Create HD wallet from mnemonic
       const hdNode = ethers.HDNodeWallet.fromPhrase(
         seedPhrase,
         undefined,
@@ -57,7 +54,6 @@ export default function MultiplePrivateKeys({
     setPrivateKeys(updatedKeys);
     onPrivateKeysChange(updatedKeys);
 
-    // Remove from visible keys set
     const newVisibleKeys = new Set(visibleKeys);
     newVisibleKeys.delete(keyId);
     setVisibleKeys(newVisibleKeys);
@@ -103,7 +99,7 @@ export default function MultiplePrivateKeys({
       </h2>
       <p className="text-gray-600 dark:text-gray-300 mb-6">
         Derive multiple private keys from your seed phrase.
-        creates multiple accounts.
+        This creates multiple accounts from a single seed phrase.
       </p>
 
       <div className="space-y-4">

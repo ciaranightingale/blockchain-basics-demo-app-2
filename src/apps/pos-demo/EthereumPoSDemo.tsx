@@ -1,11 +1,11 @@
 import { useState, useEffect } from 'react';
 import { keccak256, toUtf8Bytes } from 'ethers';
-import Hash from './Hash';
+import HashTab from './HashTab';
 import BlockHashingTab from './BlockHashingTab';
 import BlockchainTab from './BlockchainTab';
-import DecentralizedTab from './DecentralizedTab';
+import ValidatorsTab from './ValidatorsTab';
 import BlockSigningTab from './BlockSigningTab';
-import { ToastProvider, useToast } from './Toast';
+import { ToastProvider, useToast } from './components/Toast';
 
 // Type definitions
 interface Transaction {
@@ -80,9 +80,6 @@ const EthereumPoSDemo = () => {
   const [hashData, setHashData] = useState<string>('');
   const [computedHash, setComputedHash] = useState<string>('');
   
-  // Block Tab State - removed blockNumber and prevHash states
-  // const [blockData, setBlockData] = useState<string>(''); // Unused
-  
   // Transaction selection state
   const [selectedTransactions, setSelectedTransactions] = useState<number[]>([]);
   
@@ -106,8 +103,8 @@ const EthereumPoSDemo = () => {
   // Initialize blockchain state with properly calculated hashes
   const [blockchain, setBlockchain] = useState<Block[]>([]);
   
-  // Decentralized consensus state
-  const [decentralizedBlockchains, setDecentralizedBlockchains] = useState<DecentralizedBlockchain>({});
+  // Consensus state
+  const [validatorBlockchains, setValidatorBlockchains] = useState<DecentralizedBlockchain>({});
   const [pendingProposal, setPendingProposal] = useState<Proposal | null>(null);
   const [selectedProposer, setSelectedProposer] = useState<string>('');
   const [validatorVotes, setValidatorVotes] = useState<Record<string, Vote | null>>({});
@@ -178,13 +175,13 @@ const EthereumPoSDemo = () => {
       ];
       
       setBlockchain(initialBlockchain);
-      
+
       // Initialize empty blockchains for each validator
-      const initialDecentralizedBlockchains: DecentralizedBlockchain = {};
+      const initialValidatorBlockchains: DecentralizedBlockchain = {};
       validators.filter(v => v.isActive).forEach(validator => {
-        initialDecentralizedBlockchains[validator.name] = [];
+        initialValidatorBlockchains[validator.name] = [];
       });
-      setDecentralizedBlockchains(initialDecentralizedBlockchains);
+      setValidatorBlockchains(initialValidatorBlockchains);
       
       // Set initial auto-selected validator
       setAutoSelectedValidator(selectValidatorForSlot(Math.floor(Math.random() * 1000)));
@@ -222,25 +219,33 @@ const EthereumPoSDemo = () => {
     const input = `${block}${data}${prevHash}${validator}`;
     return await calculateHash(input);
   };
-  
+
+  // Helper to get active validators
+  const getActiveValidators = () => validators.filter(v => v.isActive);
+
+  // Helper to calculate total stake
+  const getTotalStake = () => getActiveValidators().reduce((sum, v) => sum + v.stake, 0);
+
   // Select validator based on stake (simplified algorithm)
   const selectValidatorForSlot = (slotNumber: number) => {
-    const activeValidators = validators.filter(v => v.isActive);
-    const totalStake = activeValidators.reduce((sum, v) => sum + v.stake, 0);
-    
+    const activeValidators = getActiveValidators();
+    const totalStake = getTotalStake();
+
+    if (activeValidators.length === 0) return 'No Active Validator';
+
     // Pseudo-random selection weighted by stake
-    const seed = slotNumber * 1337; // Simple seed
+    const seed = slotNumber * 1337;
     const random = (seed % 1000) / 1000;
     let cumulativeStake = 0;
-    
+
     for (const validator of activeValidators) {
       cumulativeStake += validator.stake / totalStake;
       if (random < cumulativeStake) {
         return `${validator.name} (${validator.address})`;
       }
     }
-    
-    return activeValidators[0] ? `${activeValidators[0].name} (${activeValidators[0].address})` : 'No Active Validator';
+
+    return `${activeValidators[0].name} (${activeValidators[0].address})`;
   };
   
   
@@ -445,22 +450,18 @@ const EthereumPoSDemo = () => {
     setValidatorVotes(updatedVotes);
 
     // Calculate vote results
-    const activeValidators = validators.filter(v => v.isActive);
-    const totalStake = activeValidators.reduce((sum, v) => sum + v.stake, 0);
+    const activeValidators = getActiveValidators();
+    const totalStake = getTotalStake();
     const allVotes = Object.values(updatedVotes).filter((v): v is Vote => v !== null);
     const yesVotes = allVotes.filter(v => v.voteType === 'approve');
     const noVotes = allVotes.filter(v => v.voteType === 'reject');
     const yesStake = yesVotes.reduce((sum, v) => sum + v.stake, 0);
     const noStake = noVotes.reduce((sum, v) => sum + v.stake, 0);
-    // const votedStake = yesStake + noStake;
 
     // Check if majority of YES votes are malicious
     const maliciousYesStake = yesVotes
       .filter(v => v.isMalicious)
       .reduce((sum, v) => sum + v.stake, 0);
-    // const maliciousNoStake = noVotes
-    //   .filter(v => v.isMalicious)
-    //   .reduce((sum, v) => sum + v.stake, 0);
     const proposerValidator = validators.find(v => `${v.name} (${v.address})` === pendingProposal.proposer);
     const proposerMalicious = proposerValidator?.isMalicious || false;
     
@@ -470,19 +471,7 @@ const EthereumPoSDemo = () => {
 
     const yesPercentage = ((yesStake / totalStake) * 100).toFixed(1);
     const noPercentage = ((noStake / totalStake) * 100).toFixed(1);
-    
-    // Only show attack detection when majority is malicious - not individual votes
-    
-    // Don't show individual vote toasts - only show result toasts
 
-    console.log('Vote counting:', {
-      validatorName,
-      allVotesLength: allVotes.length,
-      activeValidatorsLength: activeValidators.length,
-      allVotes: allVotes.map(v => v.validatorName),
-      activeValidators: activeValidators.map(v => v.name)
-    });
-    
     // Check if everyone has voted (use updatedVotes which includes the current vote)
     if (allVotes.length === activeValidators.length) {
       const requiredStake = (totalStake * 2) / 3; // 2/3 of total stake
@@ -518,20 +507,11 @@ const EthereumPoSDemo = () => {
 
   const finalizeBlock = async (proposal: Proposal, isMalicious: boolean = false, votes?: Record<string, Vote | null>) => {
     // Calculate consensus percentage based on YES votes
-    const activeValidators = validators.filter(v => v.isActive);
-    const totalStake = activeValidators.reduce((sum, v) => sum + v.stake, 0);
+    const totalStake = getTotalStake();
     const votesToUse = votes || validatorVotes;
     const yesVotes = Object.values(votesToUse).filter((v): v is Vote => v !== null && v.voteType === 'approve');
     const yesStake = yesVotes.reduce((sum, v) => sum + v.stake, 0);
     const consensusPercentage = Math.round((yesStake / totalStake) * 100);
-    
-    console.log('Consensus calculation:', {
-      totalStake,
-      yesStake,
-      consensusPercentage,
-      yesVotes: yesVotes.length,
-      activeValidators: activeValidators.length
-    });
 
     // Add the finalized block to all validator blockchains
     const newBlock = {
@@ -550,12 +530,12 @@ const EthereumPoSDemo = () => {
       consensusPercentage: consensusPercentage
     };
 
-    // Update decentralized blockchains
-    const updatedBlockchains = { ...decentralizedBlockchains };
+    // Update validator blockchains
+    const updatedBlockchains = { ...validatorBlockchains };
     Object.keys(updatedBlockchains).forEach(validatorName => {
       updatedBlockchains[validatorName] = [...updatedBlockchains[validatorName], newBlock];
     });
-    setDecentralizedBlockchains(updatedBlockchains);
+    setValidatorBlockchains(updatedBlockchains);
 
     // Also add to main blockchain state (for Blockchain tab)
     const mainBlockchainBlock = {
@@ -626,7 +606,7 @@ const EthereumPoSDemo = () => {
         </div>
         
         {/* Hash Tab */}
-        <Hash 
+        <HashTab 
           currentTab={currentTab} 
           hashData={hashData} 
           computedHash={computedHash} 
@@ -655,7 +635,7 @@ const EthereumPoSDemo = () => {
         />
 
         {/* Validators Tab */}
-        <DecentralizedTab
+        <ValidatorsTab
           currentTab={currentTab}
           validators={validators}
           setValidators={setValidators}

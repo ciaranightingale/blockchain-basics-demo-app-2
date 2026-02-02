@@ -39,12 +39,6 @@ const CryptoDemoApp = () => {
       description: 'Decentralized exchange demo',
       component: DexDemo
     },
-    // {
-    //   id: 'nft',
-    //   title: 'NFT Marketplace',
-    //   description: 'Buy and sell NFTs',
-    //   component: NFTDemo
-    // },
     {
       id: 'staking',
       title: 'DeFi Staking',
@@ -55,54 +49,51 @@ const CryptoDemoApp = () => {
 
   // Check if all required actions are completed
   const isFullyCompleted = (): boolean => {
-    return completedActions.wallet && 
-           completedActions.dex && 
-           completedActions.staking.staked && 
-           completedActions.staking.claimed;
+    const { wallet, dex, staking } = completedActions;
+    return wallet && dex && staking.staked && staking.claimed;
   };
 
   // Check completion status for each demo
   const getDemoCompletionStatus = (demoId: string): boolean => {
-    switch (demoId) {
-      case 'wallet':
-        return completedActions.wallet;
-      case 'dex':
-        return completedActions.dex;
-      case 'nft':
-        return true; // NFT demo doesn't have completion requirements
-      case 'staking':
-        return completedActions.staking.staked && completedActions.staking.claimed;
-      default:
-        return false;
-    }
+    const statusMap: Record<string, boolean> = {
+      wallet: completedActions.wallet,
+      dex: completedActions.dex,
+      staking: completedActions.staking.staked && completedActions.staking.claimed,
+    };
+    return statusMap[demoId] || false;
   };
 
   // Mark action as completed
   const markCompleted = (action: string, subAction?: string): void => {
     setCompletedActions(prev => {
-      const newState = { ...prev };
-      
       if (subAction && action === 'staking') {
-        newState.staking = { ...prev.staking, [subAction]: true };
-      } else if (action === 'wallet') {
-        newState.wallet = true;
-      } else if (action === 'dex') {
-        newState.dex = true;
+        return {
+          ...prev,
+          staking: { ...prev.staking, [subAction]: true }
+        };
       }
-      
-      return newState;
+
+      if (action === 'wallet' || action === 'dex') {
+        return { ...prev, [action]: true };
+      }
+
+      return prev;
     });
   };
 
+  // Track if we've already shown the completion modal
+  const [hasShownCompletion, setHasShownCompletion] = useState<boolean>(false);
+
   // Check if we should show completion modal
   useEffect(() => {
-    if (isFullyCompleted() && !showCompletionModal) {
+    if (isFullyCompleted() && !hasShownCompletion) {
       // Add a small delay for better UX
       setTimeout(() => {
         setShowCompletionModal(true);
+        setHasShownCompletion(true);
       }, 1000);
     }
-  }, [completedActions, showCompletionModal]);
+  }, [completedActions, hasShownCompletion]);
 
   const nextDemo = (): void => {
     if (currentDemo < demos.length - 1) {

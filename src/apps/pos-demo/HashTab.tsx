@@ -5,7 +5,7 @@ interface HashProps {
   setHashData: (data: string) => void;
 }
 
-const Hash = ({ currentTab, hashData, computedHash, setHashData }: HashProps) => {
+const HashTab = ({ currentTab, hashData, computedHash, setHashData }: HashProps) => {
   return (
     <>
         {currentTab === 'hash' && (
@@ -43,4 +43,4 @@ const Hash = ({ currentTab, hashData, computedHash, setHashData }: HashProps) =>
      </>
 )};
 
-export default Hash;
+export default HashTab;

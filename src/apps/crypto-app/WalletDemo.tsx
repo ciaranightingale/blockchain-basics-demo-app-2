@@ -1,4 +1,3 @@
-// src/demos/WalletDemo.jsx
 import { useState } from 'react';
 import { Wallet, Send, Eye, EyeOff, Copy, Check, Plus } from 'lucide-react';
 import { useToast } from '../../components/Toast';

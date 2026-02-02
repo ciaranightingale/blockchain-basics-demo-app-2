@@ -12,7 +12,6 @@ export default function SeedPhraseGenerator({ onSeedPhraseGenerated }: SeedPhras
   const [copySuccess, setCopySuccess] = useState<boolean>(false);
 
   const generateSeedPhrase = () => {
-    // Generate a new random mnemonic using ethers
     const mnemonic = ethers.Wallet.createRandom().mnemonic;
     if (mnemonic) {
       const phrase = mnemonic.phrase;
@@ -33,7 +32,6 @@ export default function SeedPhraseGenerator({ onSeedPhraseGenerated }: SeedPhras
   const toggleVisibility = () => {
     setIsVisible(!isVisible);
   };
-
 
   return (
     <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 border border-gray-200 dark:border-gray-700">

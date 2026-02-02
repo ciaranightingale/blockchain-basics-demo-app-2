@@ -1,5 +1,5 @@
 import React, { useRef, useEffect } from 'react';
-import { useToast } from './Toast';
+import { useToast } from './components/Toast';
 
 // Type definitions
 interface Validator {
@@ -266,17 +266,6 @@ const BlockchainTab: React.FC<BlockchainTabProps> = ({
                 <p className="text-sm">Propose the first block to start the chain!</p>
               </div>
             )}
-
-            {/* Educational Note */}
-            {/* <div className="mt-4 bg-blue-50 border border-blue-200 rounded-lg p-4">
-              <h4 className="font-semibold text-blue-900 mb-2">🧠 How Blockchain Hash Validation Works:</h4>
-              <div className="text-sm text-blue-800 space-y-1">
-                <p>• <strong>Each block contains</strong> the hash (fingerprint) of the previous block</p>
-                <p>• <strong>If you change any data</strong> in a block, its hash changes completely</p>
-                <p>• <strong>This breaks the chain</strong> - all following blocks become invalid (red)</p>
-                <p>• <strong>This is why blockchain is secure</strong> - you can't secretly change old transactions!</p>
-              </div>
-            </div> */}
           </div>
 
           {/* Bottom Stats */}

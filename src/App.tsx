@@ -1,7 +1,7 @@
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Navigation from './components/Navigation';
 import HomePage from './components/HomePage';
-import BlockchainApp from './apps/blockchain-demo/BlockchainApp';
+import BlockchainApp from './apps/pos-demo/EthereumPoSDemo';
 import CryptoApp from './apps/crypto-app/CryptoApp';
 import EcdsaApp from './apps/ecdsa-demo/EcdsaApp';
 import BlockchainBasicsApp from './apps/blockchain-basics/BlockchainBasicsApp';
