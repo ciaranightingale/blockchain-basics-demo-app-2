@@ -1,4 +1,3 @@
-// src/demos/DexDemo.tsx
 import { useState, useEffect } from 'react';
 import { ArrowRightLeft, Settings, Info, ChevronDown } from 'lucide-react';
 import TransactionModal from './TransactionModal';

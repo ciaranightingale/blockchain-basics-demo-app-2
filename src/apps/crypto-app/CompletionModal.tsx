@@ -1,4 +1,3 @@
-// src/components/CompletionModal.tsx
 import { Trophy, CheckCircle, Sparkles, Star } from 'lucide-react';
 
 interface CompletionModalProps {
