@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Home, Blocks, Coins, Key, Menu, X, AlertCircle, Book } from 'lucide-react';
+import { Home, Blocks, Coins, Key, Menu, X, AlertCircle, Book, Github } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 import { useTheme } from '../contexts/ThemeContext';
 import { useState } from 'react';
@@ -16,6 +16,7 @@ const Navigation = () => {
     { path: '/crypto', label: 'Crypto Demo', icon: Coins },
     { path: '/ecdsa', label: 'ECDSA Signatures', icon: Key },
     { path: 'https://updraft.cyfrin.io/', label: 'Cyfrin Updraft', icon: Book, external: true },
+    { path: 'https://github.com/Cyfrin/blockchain-basics-demo-app', label: 'GitHub', icon: Github, external: true },
   ];
 
   return (
