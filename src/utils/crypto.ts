@@ -5,6 +5,17 @@ export function generatePrivateKey(): string {
   return wallet.privateKey;
 }
 
+/** BIP44 Ethereum derivation path for the account at `index` (m/44'/60'/0'/0/index). */
+export function derivationPathForIndex(index: number): string {
+  return `m/44'/60'/0'/0/${index}`;
+}
+
+/** Derive the private key at `index` from a BIP39 seed phrase via BIP44. */
+export function derivePrivateKey(seedPhrase: string, index: number): string {
+  const path = derivationPathForIndex(index);
+  return ethers.HDNodeWallet.fromPhrase(seedPhrase, undefined, path).privateKey;
+}
+
 export function getPublicKey(privateKey: string): string {
   const signingKey = new ethers.SigningKey(privateKey);
   return signingKey.publicKey;

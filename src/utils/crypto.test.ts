@@ -12,6 +12,8 @@ import {
   formatKey,
   isValidPrivateKey,
   isValidPublicKey,
+  derivationPathForIndex,
+  derivePrivateKey,
 } from './crypto';
 
 // Well-known secp256k1 test vector: the private key `1` yields the curve's
@@ -111,6 +113,35 @@ describe('formatKey', () => {
     const formatted = formatKey(PK_ONE, 10);
     expect(formatted).toBe('0x00000000...');
     expect(formatted.endsWith('...')).toBe(true);
+  });
+});
+
+describe('HD key derivation (BIP44)', () => {
+  // Widely-used deterministic test mnemonic (Anvil/Hardhat default account set).
+  const MNEMONIC = 'test test test test test test test test test test test junk';
+  const ACCOUNT_0_KEY =
+    '0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80';
+  const ACCOUNT_0_ADDRESS = '0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266';
+  const ACCOUNT_1_KEY =
+    '0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d';
+
+  it('builds the correct BIP44 path for an index', () => {
+    expect(derivationPathForIndex(0)).toBe("m/44'/60'/0'/0/0");
+    expect(derivationPathForIndex(5)).toBe("m/44'/60'/0'/0/5");
+  });
+
+  it('derives the documented key for account 0', () => {
+    expect(derivePrivateKey(MNEMONIC, 0)).toBe(ACCOUNT_0_KEY);
+  });
+
+  it('derives a different key per index', () => {
+    expect(derivePrivateKey(MNEMONIC, 1)).toBe(ACCOUNT_1_KEY);
+    expect(derivePrivateKey(MNEMONIC, 0)).not.toBe(derivePrivateKey(MNEMONIC, 1));
+  });
+
+  it('derived key 0 yields the documented address', () => {
+    const address = getEthereumAddress(getPublicKey(derivePrivateKey(MNEMONIC, 0)));
+    expect(address).toBe(ACCOUNT_0_ADDRESS);
   });
 });
 

@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { ethers } from "ethers";
 import { Plus, Copy, Eye, EyeOff, Trash2 } from "lucide-react";
+import { derivePrivateKey as deriveKeyAtIndex, derivationPathForIndex } from "../../utils/crypto";
 
 interface PrivateKey {
   id: string;
@@ -27,17 +27,12 @@ export default function MultiplePrivateKeys({
 
     try {
       const nextIndex = privateKeys.length;
-      const derivationPath = `m/44'/60'/0'/0/${nextIndex}`;
-      const hdNode = ethers.HDNodeWallet.fromPhrase(
-        seedPhrase,
-        undefined,
-        derivationPath
-      );
+      const derivationPath = derivationPathForIndex(nextIndex);
 
       const newKey: PrivateKey = {
         id: `key-${nextIndex}`,
         index: nextIndex,
-        key: hdNode.privateKey,
+        key: deriveKeyAtIndex(seedPhrase, nextIndex),
         derivationPath,
       };
 
