@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { ArrowRightLeft, Settings, Info, ChevronDown } from 'lucide-react';
 import TransactionModal from './TransactionModal';
 import { useToast } from '../../components/Toast';
+import { calculateSwapOutput, calculateExchangeRate } from './finance';
 
 interface Token {
   name: string;
@@ -60,9 +61,12 @@ const DexDemo = ({ onActionCompleted }: DexDemoProps) => {
     if (fromAmount && fromToken && toToken && parseFloat(fromAmount) > 0) {
       const fromPrice = tokenBalances[fromToken].price;
       const toPrice = tokenBalances[toToken].price;
-      const exchangeRate = fromPrice / toPrice;
-      const slippageMultiplier = 1 - (parseFloat(slippage) / 100);
-      const calculatedAmount = (parseFloat(fromAmount) * exchangeRate * slippageMultiplier).toFixed(6);
+      const calculatedAmount = calculateSwapOutput(
+        parseFloat(fromAmount),
+        fromPrice,
+        toPrice,
+        parseFloat(slippage)
+      ).toFixed(6);
       setToAmount(calculatedAmount);
     } else {
       setToAmount('');
@@ -324,7 +328,7 @@ const DexDemo = ({ onActionCompleted }: DexDemoProps) => {
               <div className="space-y-1 text-xs sm:text-sm text-blue-800 dark:text-zinc-300">
                 <div className="flex justify-between items-start">
                   <span>Exchange Rate:</span>
-                  <span className="text-right break-all">1 {fromToken} = {((tokenBalances[fromToken].price / tokenBalances[toToken].price) * (1 - parseFloat(slippage) / 100)).toFixed(6)} {toToken}</span>
+                  <span className="text-right break-all">1 {fromToken} = {calculateExchangeRate(tokenBalances[fromToken].price, tokenBalances[toToken].price, parseFloat(slippage)).toFixed(6)} {toToken}</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Price Impact:</span>

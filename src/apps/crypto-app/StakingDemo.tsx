@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { PiggyBank, TrendingUp, Clock, Award, Plus, Minus } from 'lucide-react';
 import TransactionModal from './TransactionModal';
 import { useToast } from '../../components/Toast';
+import { calculateProjectedRewards as projectedRewards, daysBetween } from './finance';
 
 interface StakingPool {
   id: string;
@@ -136,12 +137,12 @@ const StakingDemo = ({ onActionCompleted }: StakingDemoProps) => {
   ];
 
   const formatTime = (timestamp: number): string => {
-    const days = Math.floor((Date.now() - timestamp) / (1000 * 60 * 60 * 24));
+    const days = daysBetween(timestamp, Date.now());
     return `${days} day${days !== 1 ? 's' : ''}`;
   };
 
   const calculateProjectedRewards = (amount: string, apy: number, days: number = 365): string => {
-    return (parseFloat(amount) * (apy / 100) * (days / 365)).toFixed(6);
+    return projectedRewards(parseFloat(amount), apy, days).toFixed(6);
   };
 
   const handleStake = (): void => {
