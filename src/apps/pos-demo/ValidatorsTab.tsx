@@ -1,5 +1,11 @@
 import { useState, useEffect } from 'react';
 import { useToast } from './components/Toast';
+import {
+  getActiveValidators,
+  getTotalActiveStake,
+  tallyVotes,
+  requiredStakeForFinality,
+} from './consensus';
 import type {
   Validator,
   Proposal,
@@ -542,19 +548,15 @@ function ValidatorsTab({
                 </div>
                 <div>
                   {(() => {
-                    const activeValidators = validators.filter(v => v.isActive);
-                    const totalStake = activeValidators.reduce((sum, v) => sum + v.stake, 0);
-                    const allVotes = Object.values(validatorVotes || {}).filter(
-                      (v): v is Vote => v !== null
+                    const activeValidators = getActiveValidators(validators);
+                    const totalStake = getTotalActiveStake(validators);
+                    const { yesStake, noStake, yesVotes, noVotes } = tallyVotes(
+                      Object.values(validatorVotes || {})
                     );
-                    const yesVotes = allVotes.filter(v => v.voteType === 'approve');
-                    const noVotes = allVotes.filter(v => v.voteType === 'reject');
-                    const yesStake = yesVotes.reduce((sum, v) => sum + v.stake, 0);
-                    const noStake = noVotes.reduce((sum, v) => sum + v.stake, 0);
-                    const requiredStake = (totalStake * 2) / 3;
+                    const requiredStake = requiredStakeForFinality(totalStake);
                     const yesPercentage = ((yesStake / totalStake) * 100).toFixed(1);
                     const noPercentage = ((noStake / totalStake) * 100).toFixed(1);
-                    const votedCount = allVotes.length;
+                    const votedCount = yesVotes.length + noVotes.length;
                     const totalValidators = activeValidators.length;
                     
                     return (

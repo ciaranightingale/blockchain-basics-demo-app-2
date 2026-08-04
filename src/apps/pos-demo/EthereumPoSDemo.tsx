@@ -1,5 +1,13 @@
 import { useState, useEffect } from 'react';
-import { keccak256, toUtf8Bytes } from 'ethers';
+import {
+  hashInput,
+  computeBlockHash,
+  getActiveValidators as activeValidators,
+  getTotalActiveStake,
+  selectValidatorForSlot as selectProposerForSlot,
+  tallyVotes,
+  hasSupermajority,
+} from './consensus';
 import HashTab from './HashTab';
 import BlockHashingTab from './BlockHashingTab';
 import BlockchainTab from './BlockchainTab';
@@ -148,53 +156,24 @@ const EthereumPoSDemo = () => {
     }
   };
   
-  // Utility function to calculate Keccak-256 hash (Ethereum standard)
-  const calculateHash = async (input: string) => {
-    // Check if input looks like hex data (starts with 0x and contains only hex chars)
-    const isHexData = /^0x[0-9a-fA-F]+$/.test(input);
-    
-    if (isHexData) {
-      // For hex data, hash the actual bytes (like public keys, addresses, etc.)
-      return keccak256(input);
-    } else {
-      // For regular text, hash the UTF-8 bytes
-      return keccak256(toUtf8Bytes(input));
-    }
-  };
-  
-  // Utility function to calculate block hash (PoS style)
-  const calculateBlockHash = async (block: number, data: string, prevHash: string, validator: string) => {
-    const input = `${block}${data}${prevHash}${validator}`;
-    return await calculateHash(input);
-  };
+  // Consensus math lives in ./consensus (pure + unit-tested). These thin
+  // wrappers bind it to the component's current `validators` state and preserve
+  // the async hash signature the tab components expect.
+  const calculateHash = async (input: string) => hashInput(input);
 
-  // Helper to get active validators
-  const getActiveValidators = () => validators.filter(v => v.isActive);
+  const calculateBlockHash = async (
+    block: number,
+    data: string,
+    prevHash: string,
+    validator: string
+  ) => computeBlockHash(block, data, prevHash, validator);
 
-  // Helper to calculate total stake
-  const getTotalStake = () => getActiveValidators().reduce((sum, v) => sum + v.stake, 0);
+  const getActiveValidators = () => activeValidators(validators);
 
-  // Select validator based on stake (simplified algorithm)
-  const selectValidatorForSlot = (slotNumber: number) => {
-    const activeValidators = getActiveValidators();
-    const totalStake = getTotalStake();
+  const getTotalStake = () => getTotalActiveStake(validators);
 
-    if (activeValidators.length === 0) return 'No Active Validator';
-
-    // Pseudo-random selection weighted by stake
-    const seed = slotNumber * 1337;
-    const random = (seed % 1000) / 1000;
-    let cumulativeStake = 0;
-
-    for (const validator of activeValidators) {
-      cumulativeStake += validator.stake / totalStake;
-      if (random < cumulativeStake) {
-        return `${validator.name} (${validator.address})`;
-      }
-    }
-
-    return `${activeValidators[0].name} (${activeValidators[0].address})`;
-  };
+  const selectValidatorForSlot = (slotNumber: number) =>
+    selectProposerForSlot(validators, slotNumber);
   
   
   // Update hash when data changes
@@ -400,11 +379,8 @@ const EthereumPoSDemo = () => {
     // Calculate vote results
     const activeValidators = getActiveValidators();
     const totalStake = getTotalStake();
-    const allVotes = Object.values(updatedVotes).filter((v): v is Vote => v !== null);
-    const yesVotes = allVotes.filter(v => v.voteType === 'approve');
-    const noVotes = allVotes.filter(v => v.voteType === 'reject');
-    const yesStake = yesVotes.reduce((sum, v) => sum + v.stake, 0);
-    const noStake = noVotes.reduce((sum, v) => sum + v.stake, 0);
+    const { yesStake, noStake, yesVotes, noVotes } = tallyVotes(Object.values(updatedVotes));
+    const allVotes = [...yesVotes, ...noVotes];
 
     // Check if majority of YES votes are malicious
     const maliciousYesStake = yesVotes
@@ -422,8 +398,8 @@ const EthereumPoSDemo = () => {
 
     // Check if everyone has voted (use updatedVotes which includes the current vote)
     if (allVotes.length === activeValidators.length) {
-      const requiredStake = (totalStake * 2) / 3; // 2/3 of total stake
-      if (yesStake >= requiredStake) {
+      const requiredStake = (totalStake * 2) / 3; // for the rejection message below
+      if (hasSupermajority(yesStake, totalStake)) {
         // Attack detection will be shown in finalizeBlock instead
         setTimeout(() => finalizeBlock(pendingProposal, isMajorityMalicious, updatedVotes), 1000);
       } else {
