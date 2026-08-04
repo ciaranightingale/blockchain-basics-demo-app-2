@@ -1,76 +1,90 @@
 import { Link } from 'react-router-dom';
-import { Blocks, Coins, Key, ArrowRight, AlertCircle } from 'lucide-react';
+import { Blocks, Coins, Key, ArrowRight, AlertCircle, type LucideIcon } from 'lucide-react';
+
+interface AppCard {
+  title: string;
+  description: string;
+  path: string;
+  icon: LucideIcon;
+  /** Tailwind text-color class for the icon accent. */
+  accent: string;
+}
+
+const apps: AppCard[] = [
+  {
+    title: 'ECDSA Signatures',
+    description: 'Understand cryptographic signatures, key generation, and verification.',
+    path: '/ecdsa',
+    icon: Key,
+    accent: 'text-violet-500 dark:text-violet-400',
+  },
+  {
+    title: 'Proof of Stake Demo',
+    description: 'Explore blockchain fundamentals, hashing, blocks, and proof-of-stake consensus.',
+    path: '/blockchain',
+    icon: Blocks,
+    accent: 'text-sky-500 dark:text-sky-400',
+  },
+  {
+    title: 'Crypto Demo',
+    description: 'Explore cryptocurrency wallets, DEX trading, NFTs, and staking.',
+    path: '/crypto',
+    icon: Coins,
+    accent: 'text-emerald-500 dark:text-emerald-400',
+  },
+  {
+    title: 'Why Blockchain',
+    description: 'Experience real-world problems with traditional finance that blockchain solves.',
+    path: '/why-blockchain',
+    icon: AlertCircle,
+    accent: 'text-rose-500 dark:text-rose-400',
+  },
+];
 
 const HomePage = () => {
-  const apps = [
-    {
-      title: 'Why Blockchain',
-      description: 'Experience real-world problems with traditional finance that blockchain solves.',
-      path: '/why-blockchain',
-      icon: AlertCircle,
-      color: 'bg-red-500',
-    },
-    {
-      title: 'Blockchain Demo',
-      description: 'Learn about blockchain fundamentals, consensus mechanisms, and .',
-      path: '/blockchain',
-      icon: Blocks,
-      color: 'bg-blue-500',
-    },
-    {
-      title: 'Crypto Demo',
-      description: 'Explore cryptocurrency wallets, DEX trading, NFTs, and staking.',
-      path: '/crypto',
-      icon: Coins,
-      color: 'bg-green-500',
-    },
-    {
-      title: 'ECDSA Signatures',
-      description: 'Understand cryptographic signatures, key generation, and verification.',
-      path: '/ecdsa',
-      icon: Key,
-      color: 'bg-purple-500',
-    },
-  ];
-
   return (
-    <div className="min-h-screen">
-      <div className="container mx-auto px-4 py-6 sm:py-8">
-        <h1 className="text-3xl sm:text-4xl font-bold text-center mb-2 text-gray-800 dark:text-white">
-          Updraft Learning Hub
+    <div className="container mx-auto px-4 py-12 sm:py-16">
+      <div className="mx-auto max-w-3xl text-center">
+        <span className="inline-flex items-center rounded-full border border-zinc-200 bg-white/60 px-3 py-1 text-xs font-medium uppercase tracking-widest text-zinc-500 backdrop-blur dark:border-white/10 dark:bg-white/5 dark:text-zinc-400">
+          Cyfrin Updraft
+        </span>
+        <h1 className="mt-6 text-4xl font-bold tracking-tight text-zinc-900 dark:text-white sm:text-5xl">
+          Learning Hub
         </h1>
-        <p className="text-center text-gray-600 dark:text-gray-300 mb-6 sm:mb-8 text-sm sm:text-base max-w-3xl mx-auto">
-          Interactive demonstrations to learn blockchain technology, cryptography, and decentralized finance
+        <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-lg">
+          Interactive demonstrations to learn blockchain technology, cryptography,
+          and decentralized finance.
         </p>
+      </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8 lg:gap-12">
+      <div className="mx-auto mt-12 grid max-w-5xl grid-cols-1 gap-5 sm:mt-16 sm:grid-cols-2 lg:grid-cols-4">
         {apps.map((app) => (
           <Link
             key={app.path}
             to={app.path}
-            className="group block p-6 sm:p-8 bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 border border-gray-200 dark:border-gray-700"
+            className="group relative flex flex-col rounded-2xl border border-zinc-200 bg-white/70 p-6 backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-zinc-300 hover:shadow-lg hover:shadow-zinc-900/5 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-white/20 dark:hover:bg-white/[0.06]"
           >
-            <div className="flex items-center justify-center mb-4 sm:mb-6">
-              <div className={`p-3 sm:p-4 rounded-full ${app.color} text-white shadow-lg`}>
-                <app.icon size={32} className="sm:w-10 sm:h-10" />
-              </div>
+            <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl border border-zinc-200 bg-zinc-50 dark:border-white/10 dark:bg-white/5">
+              <app.icon size={22} className={app.accent} strokeWidth={2} />
             </div>
-            
-            <h3 className="text-xl sm:text-2xl font-semibold text-gray-900 dark:text-white mb-3 sm:mb-4 text-center">
+
+            <h3 className="text-lg font-semibold text-zinc-900 dark:text-white">
               {app.title}
             </h3>
-            
-            <p className="text-sm sm:text-base text-gray-600 dark:text-gray-300 mb-4 sm:mb-6 text-center leading-relaxed">
+
+            <p className="mt-2 flex-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
               {app.description}
             </p>
-            
-            <div className="flex items-center justify-center text-blue-600 dark:text-blue-400 group-hover:text-blue-800 dark:group-hover:text-blue-300 transition-colors font-medium">
-              <span className="mr-2">Learn More</span>
-              <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+
+            <div className="mt-5 inline-flex items-center text-sm font-medium text-zinc-900 dark:text-white">
+              <span>Open</span>
+              <ArrowRight
+                size={16}
+                className="ml-1.5 transition-transform group-hover:translate-x-1"
+              />
             </div>
           </Link>
         ))}
-        </div>
       </div>
     </div>
   );

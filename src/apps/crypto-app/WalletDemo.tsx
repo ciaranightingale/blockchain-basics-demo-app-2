@@ -212,18 +212,18 @@ const WalletDemo = ({ onActionCompleted }: WalletDemoProps) => {
   };
 
   const WalletCard = ({ wallet, isActive }: { wallet: WalletState; isActive: boolean }) => (
-    <div className={`bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 border-2 transition-all ${
-      isActive ? 'border-blue-500 shadow-xl' : 'border-gray-200 dark:border-gray-700'
+    <div className={`bg-white dark:bg-zinc-800 rounded-xl shadow-lg p-6 border-2 transition-all ${
+      isActive ? 'border-blue-500 shadow-xl' : 'border-zinc-200 dark:border-zinc-700'
     }`}>
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center space-x-2">
           <Wallet className="w-6 h-6 text-blue-600" />
-          <h3 className="text-lg font-semibold text-gray-800 dark:text-white">{wallet.name}</h3>
+          <h3 className="text-lg font-semibold text-zinc-800 dark:text-white">{wallet.name}</h3>
         </div>
         <button
           onClick={() => setActiveWalletId(wallet.id)}
           className={`px-3 py-1 rounded-full text-sm font-medium ${
-            isActive ? 'bg-blue-500 text-white' : 'bg-gray-200 dark:bg-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-500'
+            isActive ? 'bg-blue-500 text-white' : 'bg-zinc-200 dark:bg-zinc-600 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-300 dark:hover:bg-zinc-500'
           }`}
         >
           {isActive ? 'Active' : 'Select'}
@@ -232,14 +232,14 @@ const WalletDemo = ({ onActionCompleted }: WalletDemoProps) => {
 
       <div className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Address</label>
+          <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">Address</label>
           <div className="flex items-center space-x-2">
-            <div className="flex-1 p-2 bg-gray-50 dark:bg-gray-600 rounded border dark:border-gray-600 font-mono text-xs sm:text-sm text-gray-900 dark:text-white break-all">
+            <div className="flex-1 p-2 bg-zinc-50 dark:bg-zinc-600 rounded border dark:border-zinc-600 font-mono text-xs sm:text-sm text-zinc-900 dark:text-white break-all">
               {wallet.address}
             </div>
             <button
               onClick={() => copyToClipboard(wallet.address, `address-${wallet.id}`)}
-              className="p-2 text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 flex-shrink-0"
+              className="p-2 text-zinc-500 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 flex-shrink-0"
             >
               {copied === `address-${wallet.id}` ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
             </button>
@@ -247,28 +247,28 @@ const WalletDemo = ({ onActionCompleted }: WalletDemoProps) => {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Balance</label>
+          <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">Balance</label>
           <div className="text-2xl font-bold text-green-600">
             {wallet.balance.toFixed(4)} ETH
           </div>
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Private Key</label>
+          <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">Private Key</label>
           <div className="flex items-center space-x-2">
-            <div className="flex-1 p-2 bg-gray-50 dark:bg-gray-600 rounded border dark:border-gray-600 font-mono text-xs sm:text-sm text-gray-900 dark:text-white break-all overflow-hidden min-w-0">
+            <div className="flex-1 p-2 bg-zinc-50 dark:bg-zinc-600 rounded border dark:border-zinc-600 font-mono text-xs sm:text-sm text-zinc-900 dark:text-white break-all overflow-hidden min-w-0">
               {wallet.showPrivateKey ? wallet.privateKey : '••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••'}
             </div>
             <button
               onClick={() => togglePrivateKey(wallet.id)}
-              className="p-2 text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 flex-shrink-0"
+              className="p-2 text-zinc-500 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 flex-shrink-0"
             >
               {wallet.showPrivateKey ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
             </button>
             {wallet.showPrivateKey && (
               <button
                 onClick={() => copyToClipboard(wallet.privateKey, `key-${wallet.id}`)}
-                className="p-2 text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 flex-shrink-0"
+                className="p-2 text-zinc-500 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 flex-shrink-0"
               >
                 {copied === `key-${wallet.id}` ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
               </button>
@@ -305,7 +305,7 @@ const WalletDemo = ({ onActionCompleted }: WalletDemoProps) => {
           <button
             onClick={createNewWallet}
             disabled={wallets.length >= 8}
-            className="bg-green-600 text-white py-3 px-8 rounded-lg hover:bg-green-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors font-medium inline-flex items-center space-x-2"
+            className="bg-green-600 text-white py-3 px-8 rounded-lg hover:bg-green-700 disabled:bg-zinc-400 disabled:cursor-not-allowed transition-colors font-medium inline-flex items-center space-x-2"
           >
             <Plus className="w-5 h-5" />
             <span>{wallets.length >= 8 ? 'Max Wallets (8)' : 'Create New Wallet'}</span>
@@ -315,13 +315,13 @@ const WalletDemo = ({ onActionCompleted }: WalletDemoProps) => {
         {/* Send Transaction Modal */}
         {showTransactionModal && !transactionData && (
           <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-            <div className="bg-white dark:bg-gray-800 rounded-xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto border dark:border-gray-700">
+            <div className="bg-white dark:bg-zinc-800 rounded-xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto border dark:border-zinc-700">
               <div className="p-6">
                 <div className="flex items-center justify-between mb-6">
-                  <h3 className="text-xl font-bold text-gray-800 dark:text-white">Send Transaction</h3>
+                  <h3 className="text-xl font-bold text-zinc-800 dark:text-white">Send Transaction</h3>
                   <button
                     onClick={() => setShowTransactionModal(false)}
-                    className="text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-400 text-xl"
+                    className="text-zinc-400 dark:text-zinc-500 hover:text-zinc-600 dark:hover:text-zinc-400 text-xl"
                   >
                     ✕
                   </button>
@@ -329,7 +329,7 @@ const WalletDemo = ({ onActionCompleted }: WalletDemoProps) => {
 
                 <div className="space-y-6">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">From Wallet</label>
+                    <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-2">From Wallet</label>
                     <div className="p-3 bg-blue-50 dark:bg-blue-900 rounded-lg border border-blue-200 dark:border-blue-700">
                       <div className="font-medium text-blue-900 dark:text-blue-200">{currentWallet.name}</div>
                       <div className="text-sm text-blue-700 dark:text-blue-300 font-mono">{currentWallet.address}</div>
@@ -338,15 +338,15 @@ const WalletDemo = ({ onActionCompleted }: WalletDemoProps) => {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Recipient Wallet</label>
+                    <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-2">Recipient Wallet</label>
                     <select
                       value={recipientWalletId}
                       onChange={(e) => {
                         setRecipientWalletId(e.target.value);
                         if (recipientError) setRecipientError('');
                       }}
-                      className={`w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white ${
-                        recipientError ? 'border-red-300 dark:border-red-600' : 'border-gray-300 dark:border-gray-600'
+                      className={`w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white ${
+                        recipientError ? 'border-red-300 dark:border-red-600' : 'border-zinc-300 dark:border-zinc-600'
                       }`}
                     >
                       <option value="">Select recipient wallet...</option>
@@ -360,7 +360,7 @@ const WalletDemo = ({ onActionCompleted }: WalletDemoProps) => {
                       <p className="mt-1 text-sm text-red-600 dark:text-red-400">{recipientError}</p>
                     )}
                     {recipientWalletId && (
-                      <div className="mt-2 text-sm text-gray-500 dark:text-gray-400">
+                      <div className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
                         <div className="font-mono text-xs">
                           {wallets.find(w => w.id === recipientWalletId)?.address}
                         </div>
@@ -369,7 +369,7 @@ const WalletDemo = ({ onActionCompleted }: WalletDemoProps) => {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Amount (ETH)</label>
+                    <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-2">Amount (ETH)</label>
                     <input
                       type="number"
                       value={sendAmount}
@@ -379,8 +379,8 @@ const WalletDemo = ({ onActionCompleted }: WalletDemoProps) => {
                       }}
                       placeholder="0.0"
                       step="0.0001"
-                      className={`w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white ${
-                        amountError ? 'border-red-300 dark:border-red-600' : 'border-gray-300 dark:border-gray-600'
+                      className={`w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-lg bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white ${
+                        amountError ? 'border-red-300 dark:border-red-600' : 'border-zinc-300 dark:border-zinc-600'
                       }`}
                     />
                     {amountError && (
@@ -390,33 +390,33 @@ const WalletDemo = ({ onActionCompleted }: WalletDemoProps) => {
 
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Gas Price (Gwei)</label>
+                      <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-2">Gas Price (Gwei)</label>
                       <input
                         type="number"
                         value={gasPrice}
                         onChange={(e) => setGasPrice(e.target.value)}
-                        className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                        className="w-full p-3 border border-zinc-300 dark:border-zinc-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white"
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Gas Limit</label>
+                      <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-2">Gas Limit</label>
                       <input
                         type="number"
                         value={gasLimit}
                         onChange={(e) => setGasLimit(e.target.value)}
-                        className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                        className="w-full p-3 border border-zinc-300 dark:border-zinc-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white"
                       />
                     </div>
                   </div>
 
-                  <div className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                  <div className="bg-zinc-50 dark:bg-zinc-700 p-4 rounded-lg">
                     <div className="flex justify-between items-center text-sm">
-                      <span className="text-gray-600 dark:text-gray-300">Estimated Gas Fee:</span>
-                      <span className="font-medium text-gray-900 dark:text-white">{calculateTransactionFee().toFixed(6)} ETH</span>
+                      <span className="text-zinc-600 dark:text-zinc-300">Estimated Gas Fee:</span>
+                      <span className="font-medium text-zinc-900 dark:text-white">{calculateTransactionFee().toFixed(6)} ETH</span>
                     </div>
                     <div className="flex justify-between items-center text-sm mt-1">
-                      <span className="text-gray-600 dark:text-gray-300">Total (Amount + Fee):</span>
-                      <span className="font-bold text-lg text-gray-900 dark:text-white">
+                      <span className="text-zinc-600 dark:text-zinc-300">Total (Amount + Fee):</span>
+                      <span className="font-bold text-lg text-zinc-900 dark:text-white">
                         {sendAmount ? (parseFloat(sendAmount || '0') + calculateTransactionFee()).toFixed(6) : calculateTransactionFee().toFixed(6)} ETH
                       </span>
                     </div>
@@ -425,7 +425,7 @@ const WalletDemo = ({ onActionCompleted }: WalletDemoProps) => {
                   <div className="flex space-x-3">
                     <button
                       onClick={() => setShowTransactionModal(false)}
-                      className="flex-1 bg-gray-200 dark:bg-gray-600 text-gray-800 dark:text-gray-200 py-3 px-6 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-500 transition-colors"
+                      className="flex-1 bg-zinc-200 dark:bg-zinc-600 text-zinc-800 dark:text-zinc-200 py-3 px-6 rounded-lg hover:bg-zinc-300 dark:hover:bg-zinc-500 transition-colors"
                     >
                       Cancel
                     </button>
@@ -445,16 +445,16 @@ const WalletDemo = ({ onActionCompleted }: WalletDemoProps) => {
         {/* Transaction Confirmation Modal */}
         {showTransactionModal && transactionData && (
           <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-            <div className="bg-white dark:bg-gray-800 rounded-xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto border dark:border-gray-700">
+            <div className="bg-white dark:bg-zinc-800 rounded-xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto border dark:border-zinc-700">
               <div className="p-6">
                 <div className="flex items-center justify-between mb-6">
-                  <h3 className="text-xl font-bold text-gray-800 dark:text-white">Confirm Transaction</h3>
+                  <h3 className="text-xl font-bold text-zinc-800 dark:text-white">Confirm Transaction</h3>
                   <button
                     onClick={() => {
                       setShowTransactionModal(false);
                       setTransactionData(null);
                     }}
-                    className="text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300 text-xl"
+                    className="text-zinc-400 hover:text-zinc-600 dark:text-zinc-500 dark:hover:text-zinc-300 text-xl"
                   >
                     ✕
                   </button>
@@ -469,30 +469,30 @@ const WalletDemo = ({ onActionCompleted }: WalletDemoProps) => {
 
                   <div className="space-y-3">
                     <div className="flex justify-between">
-                      <span className="text-gray-600 dark:text-gray-300">From:</span>
-                      <span className="font-mono text-sm text-gray-900 dark:text-white">{transactionData?.from}</span>
+                      <span className="text-zinc-600 dark:text-zinc-300">From:</span>
+                      <span className="font-mono text-sm text-zinc-900 dark:text-white">{transactionData?.from}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-gray-600 dark:text-gray-300">To:</span>
-                      <span className="font-mono text-sm text-gray-900 dark:text-white">{transactionData?.to}</span>
+                      <span className="text-zinc-600 dark:text-zinc-300">To:</span>
+                      <span className="font-mono text-sm text-zinc-900 dark:text-white">{transactionData?.to}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-gray-600 dark:text-gray-300">Amount:</span>
-                      <span className="font-bold text-gray-900 dark:text-white">{transactionData?.value} ETH</span>
+                      <span className="text-zinc-600 dark:text-zinc-300">Amount:</span>
+                      <span className="font-bold text-zinc-900 dark:text-white">{transactionData?.value} ETH</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-gray-600 dark:text-gray-300">Gas Fee:</span>
-                      <span className="text-gray-900 dark:text-white">{transactionData?.fee} ETH</span>
+                      <span className="text-zinc-600 dark:text-zinc-300">Gas Fee:</span>
+                      <span className="text-zinc-900 dark:text-white">{transactionData?.fee} ETH</span>
                     </div>
-                    <div className="flex justify-between border-t dark:border-gray-600 pt-2">
-                      <span className="text-gray-600 dark:text-gray-300 font-medium">Total:</span>
-                      <span className="font-bold text-lg text-gray-900 dark:text-white">{transactionData?.total} ETH</span>
+                    <div className="flex justify-between border-t dark:border-zinc-600 pt-2">
+                      <span className="text-zinc-600 dark:text-zinc-300 font-medium">Total:</span>
+                      <span className="font-bold text-lg text-zinc-900 dark:text-white">{transactionData?.total} ETH</span>
                     </div>
                   </div>
 
-                  <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
-                    <h4 className="font-medium mb-2 text-gray-800 dark:text-white">Transaction Data:</h4>
-                    <div className="text-xs font-mono bg-white dark:bg-gray-600 p-2 rounded border dark:border-gray-600 text-gray-900 dark:text-white">
+                  <div className="bg-zinc-50 dark:bg-zinc-700 rounded-lg p-4">
+                    <h4 className="font-medium mb-2 text-zinc-800 dark:text-white">Transaction Data:</h4>
+                    <div className="text-xs font-mono bg-white dark:bg-zinc-600 p-2 rounded border dark:border-zinc-600 text-zinc-900 dark:text-white">
                       <div>Nonce: {transactionData?.nonce}</div>
                       <div>Gas Price: {transactionData?.gasPrice} Gwei</div>
                       <div>Gas Limit: {transactionData?.gasLimit}</div>
@@ -504,7 +504,7 @@ const WalletDemo = ({ onActionCompleted }: WalletDemoProps) => {
                 <div className="flex space-x-3">
                   <button
                     onClick={() => setTransactionData(null)}
-                    className="flex-1 bg-gray-200 dark:bg-gray-600 text-gray-800 dark:text-gray-200 py-3 px-6 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-500 transition-colors"
+                    className="flex-1 bg-zinc-200 dark:bg-zinc-600 text-zinc-800 dark:text-zinc-200 py-3 px-6 rounded-lg hover:bg-zinc-300 dark:hover:bg-zinc-500 transition-colors"
                   >
                     Back
                   </button>

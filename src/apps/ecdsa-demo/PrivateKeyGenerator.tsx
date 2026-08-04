@@ -23,12 +23,12 @@ export default function PrivateKeyGenerator({ onPrivateKeyGenerated }: PrivateKe
 
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8 border border-gray-200 dark:border-gray-700">
+    <div className="bg-white dark:bg-zinc-800 rounded-lg shadow-lg p-8 border border-zinc-200 dark:border-zinc-700">
       <div className="flex items-center gap-4 mb-8">
         <div className="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0">
           <span className="text-white font-bold text-lg">1</span>
         </div>
-        <h2 className="text-2xl font-bold text-gray-800 dark:text-white">Generate Private Key</h2>
+        <h2 className="text-2xl font-bold text-zinc-800 dark:text-white">Generate Private Key</h2>
       </div>
       
       {showWarning && (
@@ -44,7 +44,7 @@ export default function PrivateKeyGenerator({ onPrivateKeyGenerated }: PrivateKe
       )}
 
       <div className="space-y-6">
-        <div className="text-sm text-gray-600 dark:text-gray-300 mb-4">
+        <div className="text-sm text-zinc-600 dark:text-zinc-300 mb-4">
           <p>Generate a private key:</p>
           <ul className="list-disc list-inside mt-2 space-y-1">
             <li>Private keys are 256-bit random numbers</li>
@@ -53,7 +53,7 @@ export default function PrivateKeyGenerator({ onPrivateKeyGenerated }: PrivateKe
 
         <button
           onClick={handleGenerateKey}
-          className="w-full bg-blue-500 hover:bg-blue-600 dark:bg-blue-600 dark:hover:bg-blue-700 text-white font-medium py-3 px-6 rounded-md transition-colors duration-200 border border-blue-500 hover:border-blue-600 dark:border-blue-600 dark:hover:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:ring-offset-2 dark:focus:ring-offset-gray-800"
+          className="w-full bg-blue-500 hover:bg-blue-600 dark:bg-blue-600 dark:hover:bg-blue-700 text-white font-medium py-3 px-6 rounded-md transition-colors duration-200 border border-blue-500 hover:border-blue-600 dark:border-blue-600 dark:hover:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:ring-offset-2 dark:focus:ring-offset-zinc-800"
         >
           Generate Random Private Key
         </button>
@@ -64,12 +64,12 @@ export default function PrivateKeyGenerator({ onPrivateKeyGenerated }: PrivateKe
               Generated Private Key:
             </label>
             <div className="flex items-center gap-3">
-              <div className="flex-1 bg-gray-50 dark:bg-gray-700 p-4 rounded-lg border border-gray-200 dark:border-gray-600 font-mono text-sm break-all text-gray-700 dark:text-gray-300">
+              <div className="flex-1 bg-zinc-50 dark:bg-zinc-700 p-4 rounded-lg border border-zinc-200 dark:border-zinc-600 font-mono text-sm break-all text-zinc-700 dark:text-zinc-300">
                 {privateKey}
               </div>
               <button
                 onClick={copyToClipboard}
-                className="bg-blue-500 hover:bg-blue-600 dark:bg-gray-600 dark:hover:bg-gray-700 text-white px-4 py-4 rounded-md transition-colors duration-200 border border-blue-500 hover:border-blue-600 dark:border-gray-600 dark:hover:border-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-gray-400 focus:ring-offset-2 dark:focus:ring-offset-gray-800"
+                className="bg-blue-500 hover:bg-blue-600 dark:bg-zinc-600 dark:hover:bg-zinc-700 text-white px-4 py-4 rounded-md transition-colors duration-200 border border-blue-500 hover:border-blue-600 dark:border-zinc-600 dark:hover:border-zinc-700 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-zinc-400 focus:ring-offset-2 dark:focus:ring-offset-zinc-800"
                 title="Copy to clipboard"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -77,7 +77,7 @@ export default function PrivateKeyGenerator({ onPrivateKeyGenerated }: PrivateKe
                 </svg>
               </button>
             </div>
-            <p className="text-xs text-gray-500 dark:text-gray-400">
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">
               Length: {privateKey.replace('0x', '').length / 2} bytes
             </p>
           </div>

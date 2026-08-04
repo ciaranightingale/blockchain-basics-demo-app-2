@@ -20,25 +20,25 @@ const CompletionScreen = ({ challenges }: CompletionScreenProps) => {
         <h2 className="text-4xl font-bold text-green-900 dark:text-green-100 mb-6">
           Congratulations! 🎉
         </h2>
-        <h3 className="text-2xl font-semibold text-gray-800 dark:text-white mb-4">
+        <h3 className="text-2xl font-semibold text-zinc-800 dark:text-white mb-4">
           All Challenges Completed!
         </h3>
-        <p className="text-lg text-gray-600 dark:text-gray-300 mb-12 max-w-3xl mx-auto leading-relaxed">
+        <p className="text-lg text-zinc-600 dark:text-zinc-300 mb-12 max-w-3xl mx-auto leading-relaxed">
           You've experienced the limitations of traditional financial systems first-hand.
           Blockchain technology solves these problems by enabling peer-to-peer transactions
           without geographic restrictions, banking hours, or centralized control.
         </p>
 
         {/* Challenge Summary */}
-        <div className="bg-gray-50 dark:bg-gray-800 rounded-xl p-8 mb-12">
-          <h4 className="text-xl font-semibold text-gray-800 dark:text-white mb-6">Challenges You Overcame:</h4>
+        <div className="bg-zinc-50 dark:bg-zinc-800 rounded-xl p-8 mb-12">
+          <h4 className="text-xl font-semibold text-zinc-800 dark:text-white mb-6">Challenges You Overcame:</h4>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
             {challenges.map((challenge) => (
               <div key={challenge.id} className="flex items-start space-x-3">
                 <CheckCircle size={20} className="text-green-600 mt-0.5 flex-shrink-0" />
                 <div>
-                  <div className="font-medium text-gray-800 dark:text-white">{challenge.title}</div>
-                  <div className="text-sm text-gray-600 dark:text-gray-400">{challenge.failureReason}</div>
+                  <div className="font-medium text-zinc-800 dark:text-white">{challenge.title}</div>
+                  <div className="text-sm text-zinc-600 dark:text-zinc-400">{challenge.failureReason}</div>
                 </div>
               </div>
             ))}
@@ -62,7 +62,7 @@ const CompletionScreen = ({ challenges }: CompletionScreenProps) => {
               to="/blockchain"
               className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors font-medium w-full"
             >
-              Blockchain Demo
+              Proof of Stake Demo
             </Link>
             <Link
               to="/crypto"
@@ -72,7 +72,7 @@ const CompletionScreen = ({ challenges }: CompletionScreenProps) => {
             </Link>
             <Link
               to="/ecdsa"
-              className="bg-gray-600 text-white px-6 py-3 rounded-lg hover:bg-gray-700 transition-colors font-medium w-full"
+              className="bg-zinc-600 text-white px-6 py-3 rounded-lg hover:bg-zinc-700 transition-colors font-medium w-full"
             >
               Signatures Demo
             </Link>

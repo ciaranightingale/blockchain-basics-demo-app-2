@@ -29,7 +29,7 @@ function AppContent() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-purple-50 dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 transition-colors">
+    <div className="min-h-screen">
       <Navigation />
       <main className="min-h-screen">
         <Routes>

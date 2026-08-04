@@ -44,20 +44,20 @@ export default function SignatureVerifier({ addresses }: SignatureVerifierProps)
   };
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8 border border-gray-200 dark:border-gray-700">
-      <h2 className="text-2xl font-bold text-gray-800 dark:text-white mb-4">
+    <div className="bg-white dark:bg-zinc-800 rounded-lg shadow-lg p-8 border border-zinc-200 dark:border-zinc-700">
+      <h2 className="text-2xl font-bold text-zinc-800 dark:text-white mb-4">
         6. Verify Signatures
       </h2>
 
       {addresses.length === 0 ? (
-        <div className="bg-gray-100 dark:bg-gray-700 rounded-lg p-6 border border-gray-200 dark:border-gray-600">
-          <p className="text-gray-600 dark:text-gray-400 text-center">
+        <div className="bg-zinc-100 dark:bg-zinc-700 rounded-lg p-6 border border-zinc-200 dark:border-zinc-600">
+          <p className="text-zinc-600 dark:text-zinc-400 text-center">
             Generate addresses first to verify signatures
           </p>
         </div>
       ) : (
         <div className="space-y-6">
-          <div className="text-sm text-gray-600 dark:text-gray-300 mb-4">
+          <div className="text-sm text-zinc-600 dark:text-zinc-300 mb-4">
             <p>Verify signatures using the original message and Ethereum address:</p>
             <ul className="list-disc list-inside mt-2 space-y-1">
               <li>Select which account's address to verify against</li>
@@ -68,13 +68,13 @@ export default function SignatureVerifier({ addresses }: SignatureVerifierProps)
           </div>
 
           <div className="space-y-3 mb-6">
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+            <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300">
               Select Address for Verification:
             </label>
             <select
               value={selectedAddressId}
               onChange={(e) => setSelectedAddressId(e.target.value)}
-              className="w-full p-3 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-transparent text-gray-700 dark:text-white"
+              className="w-full p-3 bg-zinc-50 dark:bg-zinc-700 border border-zinc-200 dark:border-zinc-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-transparent text-zinc-700 dark:text-white"
             >
               <option value="">Select an address...</option>
               {addresses.map((address) => {
@@ -87,9 +87,9 @@ export default function SignatureVerifier({ addresses }: SignatureVerifierProps)
               })}
             </select>
             {selectedAddressId && (
-              <div className="bg-gray-50 dark:bg-gray-700 p-3 rounded-lg border border-gray-200 dark:border-gray-600">
-                <div className="text-xs text-gray-500 dark:text-gray-400 mb-1">Selected Address:</div>
-                <div className="font-mono text-sm break-all text-gray-700 dark:text-gray-300">
+              <div className="bg-zinc-50 dark:bg-zinc-700 p-3 rounded-lg border border-zinc-200 dark:border-zinc-600">
+                <div className="text-xs text-zinc-500 dark:text-zinc-400 mb-1">Selected Address:</div>
+                <div className="font-mono text-sm break-all text-zinc-700 dark:text-zinc-300">
                   {addresses.find(addr => addr.id === selectedAddressId)?.address}
                 </div>
               </div>
@@ -103,7 +103,7 @@ export default function SignatureVerifier({ addresses }: SignatureVerifierProps)
             <textarea
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            className="w-full p-4 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-transparent text-gray-700 dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
+            className="w-full p-4 bg-zinc-50 dark:bg-zinc-700 border border-zinc-200 dark:border-zinc-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-transparent text-zinc-700 dark:text-white placeholder-zinc-500 dark:placeholder-zinc-400"
             rows={4}
             placeholder="Enter the original message that was signed..."
             />
@@ -117,7 +117,7 @@ export default function SignatureVerifier({ addresses }: SignatureVerifierProps)
             type="text"
             value={signature}
             onChange={(e) => setSignature(e.target.value)}
-            className="w-full p-4 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-transparent font-mono text-sm text-gray-700 dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
+            className="w-full p-4 bg-zinc-50 dark:bg-zinc-700 border border-zinc-200 dark:border-zinc-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-transparent font-mono text-sm text-zinc-700 dark:text-white placeholder-zinc-500 dark:placeholder-zinc-400"
             placeholder="Enter the signature to verify..."
             />
           </div>
@@ -126,13 +126,13 @@ export default function SignatureVerifier({ addresses }: SignatureVerifierProps)
             <button
             onClick={handleVerify}
             disabled={!message || !signature || !selectedAddressId || isVerifying}
-            className="flex-1 bg-blue-500 hover:bg-blue-600 dark:bg-blue-600 dark:hover:bg-blue-700 text-white font-medium py-3 px-6 rounded-md transition-colors duration-200 border border-blue-500 hover:border-blue-600 dark:border-blue-600 dark:hover:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:ring-offset-2 dark:focus:ring-offset-gray-800 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-blue-500 disabled:hover:border-blue-500 dark:disabled:hover:bg-blue-600 dark:disabled:hover:border-blue-600"
+            className="flex-1 bg-blue-500 hover:bg-blue-600 dark:bg-blue-600 dark:hover:bg-blue-700 text-white font-medium py-3 px-6 rounded-md transition-colors duration-200 border border-blue-500 hover:border-blue-600 dark:border-blue-600 dark:hover:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:ring-offset-2 dark:focus:ring-offset-zinc-800 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-blue-500 disabled:hover:border-blue-500 dark:disabled:hover:bg-blue-600 dark:disabled:hover:border-blue-600"
           >
             {isVerifying ? 'Verifying...' : 'Verify Signature'}
           </button>
           <button
             onClick={resetVerification}
-            className="bg-gray-500 hover:bg-gray-600 dark:bg-gray-600 dark:hover:bg-gray-700 text-white font-medium py-3 px-6 rounded-md transition-colors duration-200 border border-gray-500 hover:border-gray-600 dark:border-gray-600 dark:hover:border-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-500 dark:focus:ring-gray-400 focus:ring-offset-2 dark:focus:ring-offset-gray-800"
+            className="bg-zinc-500 hover:bg-zinc-600 dark:bg-zinc-600 dark:hover:bg-zinc-700 text-white font-medium py-3 px-6 rounded-md transition-colors duration-200 border border-zinc-500 hover:border-zinc-600 dark:border-zinc-600 dark:hover:border-zinc-700 focus:outline-none focus:ring-2 focus:ring-zinc-500 dark:focus:ring-zinc-400 focus:ring-offset-2 dark:focus:ring-offset-zinc-800"
           >
             Reset
             </button>
@@ -168,12 +168,12 @@ export default function SignatureVerifier({ addresses }: SignatureVerifierProps)
           </div>
           )}
 
-          <div className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg border border-gray-200 dark:border-gray-600">
+          <div className="bg-zinc-50 dark:bg-zinc-700 p-4 rounded-lg border border-zinc-200 dark:border-zinc-600">
           <div className="flex items-start gap-3">
             <div className="w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0">
               <span className="text-white text-sm font-bold">i</span>
             </div>
-            <div className="text-sm text-gray-600 dark:text-gray-300">
+            <div className="text-sm text-zinc-600 dark:text-zinc-300">
               <p className="font-medium mb-1 text-blue-600 dark:text-blue-400">How signature verification works:</p>
               <ul className="list-disc list-inside space-y-1 text-xs">
                 <li>The message is hashed using keccak256</li>

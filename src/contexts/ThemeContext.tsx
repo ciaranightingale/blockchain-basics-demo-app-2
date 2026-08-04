@@ -12,19 +12,12 @@ interface ThemeProviderProps {
 }
 
 export const ThemeProvider = ({ children }: ThemeProviderProps) => {
-  const [isDarkMode, setIsDarkMode] = useState<boolean>(false);
-
-  // Load theme preference from localStorage on mount
-  useEffect(() => {
+  // Dark mode is the default. Initialize from the same source the pre-paint
+  // script in index.html uses, so React and the DOM never disagree.
+  const [isDarkMode, setIsDarkMode] = useState<boolean>(() => {
     const savedTheme = localStorage.getItem('darkMode');
-    if (savedTheme) {
-      setIsDarkMode(JSON.parse(savedTheme));
-    } else {
-      // Check system preference
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      setIsDarkMode(prefersDark);
-    }
-  }, []);
+    return savedTheme === null ? true : JSON.parse(savedTheme);
+  });
 
   // Apply theme to document
   useEffect(() => {
@@ -48,6 +41,8 @@ export const ThemeProvider = ({ children }: ThemeProviderProps) => {
   );
 };
 
+// Co-located with its provider by design; the hook is the intended public API.
+// eslint-disable-next-line react-refresh/only-export-components
 export const useTheme = (): ThemeContextType => {
   const context = useContext(ThemeContext);
   if (!context) {

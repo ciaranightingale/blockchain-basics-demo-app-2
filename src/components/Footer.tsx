@@ -72,7 +72,7 @@ const defaultSocials: SocialLinks = {
   discord: 'https://discord.gg/cyfrin'
 };
 
-export default function Footer({ title = 'Updraft Learning Hub', socials = defaultSocials, inspirationUrl, inspirationText }: FooterProps) {
+export default function Footer({ title = 'Learning Hub', socials = defaultSocials, inspirationUrl, inspirationText }: FooterProps) {
   const { isDarkMode } = useTheme();
 
   const SocialIcon = ({ name, href, className, width = "24" }: { name: string; href?: string; className?: string; width?: string }) => {
@@ -117,25 +117,25 @@ export default function Footer({ title = 'Updraft Learning Hub', socials = defau
   };
 
   const PoweredByCyfrinBadge = ({ className }: { className?: string }) => (
-    <div className={`flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 ${className}`}>
-      <img 
+    <div className={`flex items-center gap-2 px-4 py-2 bg-zinc-100 dark:bg-white/5 rounded-lg border border-zinc-200 dark:border-white/10 ${className}`}>
+      <img
         src={isDarkMode ? "/cyfrin-white.png" : "/cyfrin.png"}
-        alt="Cyfrin Logo" 
+        alt="Cyfrin Logo"
         className="w-5 h-5 object-contain"
       />
-      <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+      <span className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
         Powered by Cyfrin
       </span>
     </div>
   );
 
   return (
-    <footer className="w-full flex flex-col items-center gap-16 bg-white dark:bg-gray-900 py-12 border-t border-gray-200 dark:border-gray-700">
-      <div className="flex w-full flex-col items-center gap-8 max-w-[1600px] mx-auto">
-        <div className="flex w-full flex-col items-center justify-center gap-x-20 gap-y-12 p-8 lg:flex-row lg:items-start">
+    <footer className="w-full flex flex-col items-center gap-10 sm:gap-16 bg-white dark:bg-zinc-950 py-12 border-t border-zinc-200 dark:border-white/10">
+      <div className="flex w-full flex-col items-center gap-8 max-w-[1600px] mx-auto px-4 sm:px-6">
+        <div className="flex w-full flex-col items-center justify-center gap-x-20 gap-y-12 py-8 lg:flex-row lg:items-start">
           {/* Logo and Social Links */}
           <div className="order-1 flex shrink-0 flex-col flex-wrap items-center gap-12 lg:items-start lg:gap-6">
-            <a className="flex items-center gap-3 text-xl font-bold text-gray-800 dark:text-white" href="/">
+            <a className="flex items-center gap-3 text-xl font-bold text-zinc-900 dark:text-white" href="/">
               <img 
                 src={isDarkMode ? "/cyfrin-white.png" : "/cyfrin.png"}
                 alt="Cyfrin Logo" 
@@ -145,19 +145,19 @@ export default function Footer({ title = 'Updraft Learning Hub', socials = defau
             </a>
             <div className="order-2 flex items-center gap-10 lg:gap-6">
               <SocialIcon
-                className="fill-gray-400 stroke-gray-400 dark:fill-gray-500 dark:stroke-gray-500 group-hover:fill-gray-600 group-hover:stroke-gray-600 dark:group-hover:fill-gray-300 dark:group-hover:stroke-gray-300"
+                className="fill-zinc-400 stroke-zinc-400 dark:fill-zinc-500 dark:stroke-zinc-500 group-hover:fill-zinc-600 group-hover:stroke-zinc-600 dark:group-hover:fill-zinc-300 dark:group-hover:stroke-zinc-300"
                 name="twitter"
                 href={socials.x}
                 width="24"
               />
               <SocialIcon
-                className="fill-gray-400 stroke-gray-400 dark:fill-gray-500 dark:stroke-gray-500 group-hover:fill-gray-600 group-hover:stroke-gray-600 dark:group-hover:fill-gray-300 dark:group-hover:stroke-gray-300"
+                className="fill-zinc-400 stroke-zinc-400 dark:fill-zinc-500 dark:stroke-zinc-500 group-hover:fill-zinc-600 group-hover:stroke-zinc-600 dark:group-hover:fill-zinc-300 dark:group-hover:stroke-zinc-300"
                 name="github"
                 href={socials.github}
                 width="24"
               />
               <SocialIcon
-                className="fill-gray-400 stroke-gray-400 dark:fill-gray-500 dark:stroke-gray-500 group-hover:fill-gray-600 group-hover:stroke-gray-600 dark:group-hover:fill-gray-300 dark:group-hover:stroke-gray-300"
+                className="fill-zinc-400 stroke-zinc-400 dark:fill-zinc-500 dark:stroke-zinc-500 group-hover:fill-zinc-600 group-hover:stroke-zinc-600 dark:group-hover:fill-zinc-300 dark:group-hover:stroke-zinc-300"
                 name="discord"
                 href={socials.discord}
                 width="24"
@@ -173,7 +173,7 @@ export default function Footer({ title = 'Updraft Learning Hub', socials = defau
                   href={section.baseUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-base font-semibold text-gray-800 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                  className="text-base font-semibold text-zinc-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                 >
                   {section.name}
                 </a>
@@ -181,7 +181,7 @@ export default function Footer({ title = 'Updraft Learning Hub', socials = defau
                   <button
                     key={item.name}
                     onClick={() => window.open(item.url, '_blank')}
-                    className="hidden justify-start px-0 py-0 text-base font-medium text-gray-500 dark:text-gray-400 hover:bg-transparent hover:text-gray-700 dark:hover:text-gray-300 transition-colors lg:block text-left"
+                    className="hidden justify-start px-0 py-0 text-base font-medium text-zinc-500 dark:text-zinc-400 hover:bg-transparent hover:text-zinc-700 dark:hover:text-zinc-300 transition-colors lg:block text-left"
                   >
                     {item.name}
                   </button>
@@ -206,7 +206,7 @@ export default function Footer({ title = 'Updraft Learning Hub', socials = defau
               href={inspirationUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 text-sm transition-colors"
+              className="text-zinc-600 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 text-sm transition-colors"
             >
               {inspirationText}
             </a>
@@ -214,7 +214,7 @@ export default function Footer({ title = 'Updraft Learning Hub', socials = defau
         )}
         
         {/* Educational Notice */}
-        <div className="mt-6 pt-4 border-t border-gray-200 dark:border-gray-700 text-center text-sm text-gray-600 dark:text-gray-400 w-full max-w-4xl">
+        <div className="pt-4 border-t border-zinc-200 dark:border-white/10 text-center text-sm text-zinc-600 dark:text-zinc-400 w-full max-w-4xl">
           <div className="flex items-center justify-center gap-2">
             <AlertTriangle className="w-5 h-5 text-red-500 dark:text-red-400 flex-shrink-0" />
             <p>

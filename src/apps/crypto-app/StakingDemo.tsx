@@ -346,7 +346,7 @@ const StakingDemo = ({ onActionCompleted }: StakingDemoProps) => {
     const isStaked = userStake.amount > 0;
 
     return (
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow border dark:border-gray-700">
+      <div className="bg-white dark:bg-zinc-800 rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow border dark:border-zinc-700">
         <div className={`h-2 bg-gradient-to-r ${pool.color}`}></div>
         <div className="p-6">
           <div className="flex items-center justify-between mb-4">
@@ -355,8 +355,8 @@ const StakingDemo = ({ onActionCompleted }: StakingDemoProps) => {
                 {pool.token}
               </div>
               <div>
-                <h3 className="font-bold text-lg text-gray-900 dark:text-white">{pool.name}</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-300">{pool.description}</p>
+                <h3 className="font-bold text-lg text-zinc-900 dark:text-white">{pool.name}</h3>
+                <p className="text-sm text-zinc-600 dark:text-zinc-300">{pool.description}</p>
               </div>
             </div>
             <div className={`px-3 py-1 rounded-full text-xs font-semibold ${
@@ -369,42 +369,42 @@ const StakingDemo = ({ onActionCompleted }: StakingDemoProps) => {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
             <div className="text-center">
               <div className="text-2xl font-bold text-green-600 dark:text-green-400">{pool.apy}%</div>
-              <div className="text-xs text-gray-500 dark:text-gray-400">APY</div>
+              <div className="text-xs text-zinc-500 dark:text-zinc-400">APY</div>
             </div>
             <div className="text-center">
-              <div className="text-lg font-semibold text-gray-900 dark:text-white">{pool.tvl}</div>
-              <div className="text-xs text-gray-500 dark:text-gray-400">TVL</div>
+              <div className="text-lg font-semibold text-zinc-900 dark:text-white">{pool.tvl}</div>
+              <div className="text-xs text-zinc-500 dark:text-zinc-400">TVL</div>
             </div>
             <div className="text-center">
-              <div className="text-lg font-semibold text-gray-900 dark:text-white">{pool.minStake}</div>
-              <div className="text-xs text-gray-500 dark:text-gray-400">Min Stake</div>
+              <div className="text-lg font-semibold text-zinc-900 dark:text-white">{pool.minStake}</div>
+              <div className="text-xs text-zinc-500 dark:text-zinc-400">Min Stake</div>
             </div>
             <div className="text-center">
-              <div className="text-lg font-semibold text-gray-900 dark:text-white">{pool.lockPeriod}</div>
-              <div className="text-xs text-gray-500 dark:text-gray-400">Lock Period</div>
+              <div className="text-lg font-semibold text-zinc-900 dark:text-white">{pool.lockPeriod}</div>
+              <div className="text-xs text-zinc-500 dark:text-zinc-400">Lock Period</div>
             </div>
           </div>
 
           {isStaked && (
-            <div className="bg-blue-50 dark:bg-gray-700 rounded-lg p-4 mb-4">
+            <div className="bg-blue-50 dark:bg-zinc-700 rounded-lg p-4 mb-4">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-sm font-medium text-blue-900 dark:text-white">Your Stake</span>
-                <span className="text-sm text-blue-700 dark:text-gray-300">Staked for {formatTime(userStake.timeStaked)}</span>
+                <span className="text-sm text-blue-700 dark:text-zinc-300">Staked for {formatTime(userStake.timeStaked)}</span>
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <div className="text-xl font-bold text-blue-900 dark:text-white">{userStake.amount.toFixed(4)} {pool.token}</div>
-                  <div className="text-xs text-blue-700 dark:text-gray-400">Staked Amount</div>
+                  <div className="text-xs text-blue-700 dark:text-zinc-400">Staked Amount</div>
                 </div>
                 <div>
                   <div className="text-xl font-bold text-green-600 dark:text-green-400">{userStake.rewards.toFixed(6)} {pool.token}</div>
-                  <div className="text-xs text-blue-700 dark:text-gray-400">Pending Rewards</div>
+                  <div className="text-xs text-blue-700 dark:text-zinc-400">Pending Rewards</div>
                 </div>
               </div>
               <button
                 onClick={() => claimRewards(pool.id)}
                 disabled={userStake.rewards === 0}
-                className="w-full mt-3 bg-green-600 text-white py-2 px-4 rounded-lg hover:bg-green-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-sm font-medium transition-colors"
+                className="w-full mt-3 bg-green-600 text-white py-2 px-4 rounded-lg hover:bg-green-700 disabled:bg-zinc-300 disabled:cursor-not-allowed text-sm font-medium transition-colors"
               >
                 {userStake.rewards === 0 ? 'No Rewards Available' : 'Claim Rewards'}
               </button>
@@ -428,7 +428,7 @@ const StakingDemo = ({ onActionCompleted }: StakingDemoProps) => {
                   setSelectedPool(pool);
                   setShowUnstakeModal(true);
                 }}
-                className="flex-1 bg-gray-600 text-white py-3 px-4 rounded-lg hover:bg-gray-700 transition-colors flex items-center justify-center space-x-2"
+                className="flex-1 bg-zinc-600 text-white py-3 px-4 rounded-lg hover:bg-zinc-700 transition-colors flex items-center justify-center space-x-2"
               >
                 <Minus className="w-4 h-4" />
                 <span>Unstake</span>
@@ -460,31 +460,31 @@ const StakingDemo = ({ onActionCompleted }: StakingDemoProps) => {
       <div className="max-w-7xl mx-auto">
         {/* Portfolio Overview */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 border dark:border-gray-700">
+          <div className="bg-white dark:bg-zinc-800 rounded-xl shadow-lg p-6 border dark:border-zinc-700">
             <div className="flex items-center space-x-3 mb-4">
               <PiggyBank className="w-8 h-8 text-blue-600" />
-              <h3 className="font-bold text-lg text-gray-900 dark:text-white">Total Staked</h3>
+              <h3 className="font-bold text-lg text-zinc-900 dark:text-white">Total Staked</h3>
             </div>
-            <div className="text-3xl font-bold text-gray-900 dark:text-white">${totalStakedValue.toLocaleString()}</div>
-            <div className="text-sm text-gray-500 dark:text-gray-400 mt-1">Across all pools</div>
+            <div className="text-3xl font-bold text-zinc-900 dark:text-white">${totalStakedValue.toLocaleString()}</div>
+            <div className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">Across all pools</div>
           </div>
 
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 border dark:border-gray-700">
+          <div className="bg-white dark:bg-zinc-800 rounded-xl shadow-lg p-6 border dark:border-zinc-700">
             <div className="flex items-center space-x-3 mb-4">
               <Award className="w-8 h-8 text-green-600" />
-              <h3 className="font-bold text-lg text-gray-900 dark:text-white">Total Rewards</h3>
+              <h3 className="font-bold text-lg text-zinc-900 dark:text-white">Total Rewards</h3>
             </div>
             <div className="text-3xl font-bold text-green-600">${(totalRewards * 2500).toFixed(2)}</div>
-            <div className="text-sm text-gray-500 dark:text-gray-400 mt-1">Available to claim</div>
+            <div className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">Available to claim</div>
           </div>
 
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 border dark:border-gray-700">
+          <div className="bg-white dark:bg-zinc-800 rounded-xl shadow-lg p-6 border dark:border-zinc-700">
             <div className="flex items-center space-x-3 mb-4">
               <TrendingUp className="w-8 h-8 text-purple-600" />
-              <h3 className="font-bold text-lg text-gray-900 dark:text-white">Avg APY</h3>
+              <h3 className="font-bold text-lg text-zinc-900 dark:text-white">Avg APY</h3>
             </div>
             <div className="text-3xl font-bold text-purple-600">9.2%</div>
-            <div className="text-sm text-gray-500 dark:text-gray-400 mt-1">Weighted average</div>
+            <div className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">Weighted average</div>
           </div>
         </div>
 
@@ -498,14 +498,14 @@ const StakingDemo = ({ onActionCompleted }: StakingDemoProps) => {
         {/* Stake Modal */}
         {showStakeModal && selectedPool && (
           <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-            <div className="bg-white dark:bg-gray-800 rounded-xl shadow-2xl max-w-md w-full border dark:border-gray-700">
+            <div className="bg-white dark:bg-zinc-800 rounded-xl shadow-2xl max-w-md w-full border dark:border-zinc-700">
               <div className="p-6">
-                <h3 className="text-xl font-bold mb-4 text-gray-800 dark:text-white">Stake {selectedPool.token}</h3>
+                <h3 className="text-xl font-bold mb-4 text-zinc-800 dark:text-white">Stake {selectedPool.token}</h3>
                 
                 <div className="mb-6">
                   <div className="flex items-center justify-between mb-2">
-                    <label className="text-sm text-gray-500 dark:text-gray-400">Amount to Stake</label>
-                    <span className="text-sm text-gray-500 dark:text-gray-400">
+                    <label className="text-sm text-zinc-500 dark:text-zinc-400">Amount to Stake</label>
+                    <span className="text-sm text-zinc-500 dark:text-zinc-400">
                       Balance: {userBalances[selectedPool.token].toFixed(4)} {selectedPool.token}
                     </span>
                   </div>
@@ -518,8 +518,8 @@ const StakingDemo = ({ onActionCompleted }: StakingDemoProps) => {
                     }}
                     placeholder={`Min: ${selectedPool.minStake} ${selectedPool.token}`}
                     className={`w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-lg ${
-                      stakeAmountError ? 'border-red-300 dark:border-red-600' : 'border-gray-300 dark:border-gray-600'
-                    } bg-white dark:bg-gray-700 text-gray-900 dark:text-white`}
+                      stakeAmountError ? 'border-red-300 dark:border-red-600' : 'border-zinc-300 dark:border-zinc-600'
+                    } bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white`}
                   />
                   {stakeAmountError && (
                     <p className="mt-1 text-sm text-red-600 dark:text-red-400">{stakeAmountError}</p>
@@ -533,9 +533,9 @@ const StakingDemo = ({ onActionCompleted }: StakingDemoProps) => {
                 </div>
 
                 {stakeAmount && (
-                  <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-4 mb-6">
-                    <h4 className="font-medium mb-2 text-gray-800 dark:text-white">Projected Earnings</h4>
-                    <div className="space-y-1 text-sm text-gray-700 dark:text-gray-300">
+                  <div className="bg-zinc-50 dark:bg-zinc-700 rounded-lg p-4 mb-6">
+                    <h4 className="font-medium mb-2 text-zinc-800 dark:text-white">Projected Earnings</h4>
+                    <div className="space-y-1 text-sm text-zinc-700 dark:text-zinc-300">
                       <div className="flex justify-between">
                         <span>Daily:</span>
                         <span>{calculateProjectedRewards(stakeAmount, selectedPool.apy, 1)} {selectedPool.token}</span>
@@ -544,7 +544,7 @@ const StakingDemo = ({ onActionCompleted }: StakingDemoProps) => {
                         <span>Monthly:</span>
                         <span>{calculateProjectedRewards(stakeAmount, selectedPool.apy, 30)} {selectedPool.token}</span>
                       </div>
-                      <div className="flex justify-between font-medium text-gray-900 dark:text-white">
+                      <div className="flex justify-between font-medium text-zinc-900 dark:text-white">
                         <span>Yearly:</span>
                         <span>{calculateProjectedRewards(stakeAmount, selectedPool.apy, 365)} {selectedPool.token}</span>
                       </div>
@@ -555,7 +555,7 @@ const StakingDemo = ({ onActionCompleted }: StakingDemoProps) => {
                 <div className="flex space-x-3">
                   <button
                     onClick={() => setShowStakeModal(false)}
-                    className="flex-1 bg-gray-200 dark:bg-gray-600 text-gray-800 dark:text-gray-200 py-3 px-6 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-500 transition-colors"
+                    className="flex-1 bg-zinc-200 dark:bg-zinc-600 text-zinc-800 dark:text-zinc-200 py-3 px-6 rounded-lg hover:bg-zinc-300 dark:hover:bg-zinc-500 transition-colors"
                   >
                     Cancel
                   </button>
@@ -574,14 +574,14 @@ const StakingDemo = ({ onActionCompleted }: StakingDemoProps) => {
         {/* Unstake Modal */}
         {showUnstakeModal && selectedPool && (
           <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-            <div className="bg-white dark:bg-gray-800 rounded-xl shadow-2xl max-w-md w-full border dark:border-gray-700">
+            <div className="bg-white dark:bg-zinc-800 rounded-xl shadow-2xl max-w-md w-full border dark:border-zinc-700">
               <div className="p-6">
-                <h3 className="text-xl font-bold mb-4 text-gray-800 dark:text-white">Unstake {selectedPool.token}</h3>
+                <h3 className="text-xl font-bold mb-4 text-zinc-800 dark:text-white">Unstake {selectedPool.token}</h3>
                 
                 <div className="mb-6">
                   <div className="flex items-center justify-between mb-2">
-                    <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Amount to Unstake</label>
-                    <span className="text-sm text-gray-500 dark:text-gray-400">
+                    <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">Amount to Unstake</label>
+                    <span className="text-sm text-zinc-500 dark:text-zinc-400">
                       Staked: {userStakes[selectedPool.id].amount.toFixed(4)} {selectedPool.token}
                     </span>
                   </div>
@@ -595,8 +595,8 @@ const StakingDemo = ({ onActionCompleted }: StakingDemoProps) => {
                     placeholder="0.0"
                     max={userStakes[selectedPool.id].amount}
                     className={`w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-lg ${
-                      unstakeAmountError ? 'border-red-300 dark:border-red-600' : 'border-gray-300 dark:border-gray-600'
-                    } bg-white dark:bg-gray-700 text-gray-900 dark:text-white`}
+                      unstakeAmountError ? 'border-red-300 dark:border-red-600' : 'border-zinc-300 dark:border-zinc-600'
+                    } bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white`}
                   />
                   {unstakeAmountError && (
                     <p className="mt-1 text-sm text-red-600 dark:text-red-400">{unstakeAmountError}</p>
@@ -619,7 +619,7 @@ const StakingDemo = ({ onActionCompleted }: StakingDemoProps) => {
                 <div className="flex space-x-3">
                   <button
                     onClick={() => setShowUnstakeModal(false)}
-                    className="flex-1 bg-gray-200 dark:bg-gray-600 text-gray-800 dark:text-gray-200 py-3 px-6 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-500 transition-colors"
+                    className="flex-1 bg-zinc-200 dark:bg-zinc-600 text-zinc-800 dark:text-zinc-200 py-3 px-6 rounded-lg hover:bg-zinc-300 dark:hover:bg-zinc-500 transition-colors"
                   >
                     Cancel
                   </button>

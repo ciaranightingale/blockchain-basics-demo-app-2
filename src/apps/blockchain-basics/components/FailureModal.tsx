@@ -31,17 +31,17 @@ const FailureModal = ({ challenge, onClose, renderMessageWithLinks }: FailureMod
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-      <div className="bg-white dark:bg-gray-800 rounded-xl max-w-md w-full p-6">
+      <div className="bg-white dark:bg-zinc-800 rounded-xl max-w-md w-full p-6">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center space-x-2">
             <Lock size={24} className="text-red-600" />
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+            <h3 className="text-lg font-semibold text-zinc-900 dark:text-white">
               Transaction Failed
             </h3>
           </div>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+            className="text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300"
           >
             <X size={20} />
           </button>
@@ -54,7 +54,7 @@ const FailureModal = ({ challenge, onClose, renderMessageWithLinks }: FailureMod
               {challenge.failureReason}
             </span>
           </div>
-          <p className="text-gray-600 dark:text-gray-300 text-sm">
+          <p className="text-zinc-600 dark:text-zinc-300 text-sm">
             {renderMessageWithLinks(challenge.failureMessage)}
           </p>
         </div>

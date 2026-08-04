@@ -7,13 +7,13 @@ const ThemeToggle = () => {
   return (
     <button
       onClick={toggleDarkMode}
-      className="p-2 rounded-lg transition-colors hover:bg-gray-100 dark:hover:bg-gray-700"
+      className="rounded-lg p-2 text-zinc-600 transition-colors hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-white/5"
       aria-label={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
     >
       {isDarkMode ? (
-        <Sun className="w-5 h-5 text-gray-600 dark:text-gray-300" />
+        <Sun className="h-5 w-5" />
       ) : (
-        <Moon className="w-5 h-5 text-gray-600 dark:text-gray-300" />
+        <Moon className="h-5 w-5" />
       )}
     </button>
   );

@@ -86,8 +86,8 @@ const BlockchainTab: React.FC<BlockchainTabProps> = ({
       {currentTab === 'blockchain' && (
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-8">
-            <h2 className="text-3xl font-bold text-gray-800 dark:text-white mb-2">Ethereum PoS Blockchain</h2>
-            <p className="text-gray-600 dark:text-gray-300">View the blockchain and experiment with hash validation and signing</p>
+            <h2 className="text-3xl font-bold text-zinc-800 dark:text-white mb-2">Ethereum PoS Blockchain</h2>
+            <p className="text-zinc-600 dark:text-zinc-300">View the blockchain and experiment with hash validation and signing</p>
           </div>
 
           {/* Hash Validation Explainer */}
@@ -100,10 +100,10 @@ const BlockchainTab: React.FC<BlockchainTabProps> = ({
           </div>
 
           {/* Horizontal Blockchain View */}
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 border-2 border-blue-500 dark:border-blue-400">
+          <div className="bg-white dark:bg-zinc-800 rounded-lg shadow-md p-6 border-2 border-blue-500 dark:border-blue-400">
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-xl font-bold text-blue-700 dark:text-blue-400">Blockchain</h3>
-              <div className="text-sm text-gray-600 dark:text-gray-300">
+              <div className="text-sm text-zinc-600 dark:text-zinc-300">
                 {blockchain.length} blocks • Scroll right to see latest →
               </div>
             </div>
@@ -129,7 +129,7 @@ const BlockchainTab: React.FC<BlockchainTabProps> = ({
                         {/* Block Header */}
                         <div className="flex items-center justify-between mb-2">
                           <div className="flex items-center space-x-2">
-                            <span className="font-bold text-lg text-gray-900 dark:text-white">Block {block.block}</span>
+                            <span className="font-bold text-lg text-zinc-900 dark:text-white">Block {block.block}</span>
                             {block.isMalicious && (
                               <span className="text-xs bg-red-600 text-white px-2 py-1 rounded-full font-bold">
                                 MALICIOUS
@@ -155,13 +155,13 @@ const BlockchainTab: React.FC<BlockchainTabProps> = ({
                         </div>
 
                         {/* Validator */}
-                        <div className="text-sm text-gray-700 dark:text-gray-300 mb-2">
+                        <div className="text-sm text-zinc-700 dark:text-zinc-300 mb-2">
                           <strong>Validator:</strong> {block.validator.split('(')[0]}
                         </div>
 
                         {/* Transactions */}
                         <div className="mb-2 flex-1">
-                          <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">
+                          <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
                             Transactions (try editing!):
                           </label>
                           <textarea
@@ -173,7 +173,7 @@ const BlockchainTab: React.FC<BlockchainTabProps> = ({
                                 ? 'border-red-300 bg-red-50 text-red-800 dark:border-red-500 dark:bg-red-900/20 dark:text-red-300' 
                                 : block.isValid === 'unsigned'
                                 ? 'border-yellow-300 bg-yellow-50 text-yellow-800 dark:border-yellow-500 dark:bg-yellow-900/20 dark:text-yellow-300'
-                                : 'border-gray-300 hover:border-blue-300 focus:border-blue-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:hover:border-blue-400 dark:focus:border-blue-400'
+                                : 'border-zinc-300 hover:border-blue-300 focus:border-blue-500 dark:border-zinc-600 dark:bg-zinc-700 dark:text-white dark:hover:border-blue-400 dark:focus:border-blue-400'
                             }`}
                             placeholder="No transactions"
                           />
@@ -182,34 +182,34 @@ const BlockchainTab: React.FC<BlockchainTabProps> = ({
                         {/* Hashes */}
                         <div className="space-y-2 mt-auto">
                           <div>
-                            <label className="block text-xs font-medium text-gray-700 dark:text-gray-300">Previous Hash:</label>
+                            <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300">Previous Hash:</label>
                             <div className={`text-xs font-mono break-all p-1 rounded overflow-auto max-h-16 ${
                               block.isValid === false && index > 0
                                 ? 'text-red-800 bg-red-100 border border-red-300 dark:text-red-300 dark:bg-red-900/20 dark:border-red-500'
                                 : block.isValid === 'unsigned' && index > 0
                                 ? 'text-yellow-800 bg-yellow-100 border border-yellow-300 dark:text-yellow-300 dark:bg-yellow-900/20 dark:border-yellow-500'
-                                : 'text-gray-600 bg-gray-100 dark:text-gray-300 dark:bg-gray-700'
+                                : 'text-zinc-600 bg-zinc-100 dark:text-zinc-300 dark:bg-zinc-700'
                             }`}>
                               {block.prevHash}
                             </div>
                           </div>
                           <div>
-                            <label className="block text-xs font-medium text-gray-700 dark:text-gray-300">Block Hash:</label>
+                            <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300">Block Hash:</label>
                             <div className={`text-xs font-mono break-all p-1 rounded overflow-auto max-h-16 ${
                               block.isValid === false
                                 ? 'text-red-800 bg-red-100 border border-red-300 dark:text-red-300 dark:bg-red-900/20 dark:border-red-500' 
                                 : block.isValid === 'unsigned'
                                 ? 'text-yellow-800 bg-yellow-100 border border-yellow-300 dark:text-yellow-300 dark:bg-yellow-900/20 dark:border-yellow-500'
-                                : 'text-gray-800 bg-blue-100 dark:text-blue-200 dark:bg-blue-900/20'
+                                : 'text-zinc-800 bg-blue-100 dark:text-blue-200 dark:bg-blue-900/20'
                             }`}>
                               {block.hash}
                             </div>
                           </div>
                           <div>
-                            <label className="block text-xs font-medium text-gray-700 dark:text-gray-300">Signed Hash:</label>
+                            <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300">Signed Hash:</label>
                             <div className={`text-xs font-mono break-all p-1 rounded overflow-auto max-h-16 ${
                               !block.signedHash
-                                ? 'text-gray-500 bg-gray-100 border border-gray-300 dark:text-gray-400 dark:bg-gray-700 dark:border-gray-600'
+                                ? 'text-zinc-500 bg-zinc-100 border border-zinc-300 dark:text-zinc-400 dark:bg-zinc-700 dark:border-zinc-600'
                                 : block.signedHash === block.hash
                                 ? 'text-green-800 bg-green-100 border border-green-300 dark:text-green-300 dark:bg-green-900/20 dark:border-green-500'
                                 : 'text-red-800 bg-red-100 border border-red-300 dark:text-red-300 dark:bg-red-900/20 dark:border-red-500'
@@ -249,7 +249,7 @@ const BlockchainTab: React.FC<BlockchainTabProps> = ({
                       <div className="flex-shrink-0 mx-2">
                         <div className={`text-2xl transition-colors ${
                           blockchain[index + 1].isValid === false ? 'text-red-400' : 
-                          blockchain[index + 1].isValid === 'unsigned' ? 'text-yellow-400' : 'text-gray-400'
+                          blockchain[index + 1].isValid === 'unsigned' ? 'text-yellow-400' : 'text-zinc-400'
                         }`}>→</div>
                       </div>
                     )}
@@ -260,7 +260,7 @@ const BlockchainTab: React.FC<BlockchainTabProps> = ({
             </div>
 
             {blockchain.length === 0 && (
-              <div className="text-center text-gray-500 dark:text-gray-400 py-8">
+              <div className="text-center text-zinc-500 dark:text-zinc-400 py-8">
                 <div className="text-6xl mb-4">CHAIN</div>
                 <p className="text-lg font-medium">Genesis Block</p>
                 <p className="text-sm">Propose the first block to start the chain!</p>
@@ -270,27 +270,27 @@ const BlockchainTab: React.FC<BlockchainTabProps> = ({
 
           {/* Bottom Stats */}
           <div className="mt-8 grid grid-cols-1 md:grid-cols-4 gap-6">
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 text-center">
+            <div className="bg-white dark:bg-zinc-800 rounded-lg shadow-md p-6 text-center">
               <div className="text-3xl font-bold text-blue-600 dark:text-blue-400">{blockchain.length}</div>
-              <div className="text-sm text-gray-600 dark:text-gray-300">Total Blocks</div>
+              <div className="text-sm text-zinc-600 dark:text-zinc-300">Total Blocks</div>
             </div>
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 text-center">
+            <div className="bg-white dark:bg-zinc-800 rounded-lg shadow-md p-6 text-center">
               <div className="text-3xl font-bold text-green-600 dark:text-green-400">
                 {blockchain.filter(b => b.finalized).length}
               </div>
-              <div className="text-sm text-gray-600 dark:text-gray-300">Finalized</div>
+              <div className="text-sm text-zinc-600 dark:text-zinc-300">Finalized</div>
             </div>
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 text-center">
+            <div className="bg-white dark:bg-zinc-800 rounded-lg shadow-md p-6 text-center">
               <div className="text-3xl font-bold text-red-600 dark:text-red-400">
                 {blockchain.filter(b => b.isValid === false).length}
               </div>
-              <div className="text-sm text-gray-600 dark:text-gray-300">Invalid Blocks</div>
+              <div className="text-sm text-zinc-600 dark:text-zinc-300">Invalid Blocks</div>
             </div>
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 text-center">
+            <div className="bg-white dark:bg-zinc-800 rounded-lg shadow-md p-6 text-center">
               <div className="text-3xl font-bold text-purple-600 dark:text-purple-400">
                 {validators.filter(v => v.isActive).length}
               </div>
-              <div className="text-sm text-gray-600 dark:text-gray-300">Active Validators</div>
+              <div className="text-sm text-zinc-600 dark:text-zinc-300">Active Validators</div>
             </div>
           </div>
         </div>

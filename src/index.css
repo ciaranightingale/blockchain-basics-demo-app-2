@@ -1,3 +1,45 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  html {
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply min-h-screen bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100;
+    background-image: radial-gradient(
+      60rem 60rem at 50% -10%,
+      rgba(99, 102, 241, 0.06),
+      transparent 60%
+    );
+  }
+
+  html.dark body {
+    background-image: radial-gradient(
+      60rem 60rem at 50% -10%,
+      rgba(99, 102, 241, 0.12),
+      transparent 60%
+    );
+  }
+
+  /* Tighter, more deliberate headings — reads less "default Tailwind". */
+  h1,
+  h2,
+  h3 {
+    @apply tracking-tight;
+  }
+}

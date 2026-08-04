@@ -188,15 +188,15 @@ const WhyBlockchainApp: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="min-h-screen bg-zinc-50 dark:bg-zinc-900">
       {/* Header */}
-      <header className="bg-white dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700">
+      <header className="bg-white dark:bg-zinc-800 shadow-sm border-b border-zinc-200 dark:border-zinc-700">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4">
               <Link 
                 to="/" 
-                className="flex items-center space-x-2 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
+                className="flex items-center space-x-2 text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white transition-colors"
               >
                 <ArrowLeft size={20} />
                 <span>Back to Home</span>
@@ -209,10 +209,10 @@ const WhyBlockchainApp: React.FC = () => {
       <div className="container mx-auto px-4 py-8">
         {/* Title and Introduction */}
         <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
+          <h1 className="text-4xl font-bold text-zinc-900 dark:text-white mb-4">
             Why Blockchain
           </h1>
-          <p className="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+          <p className="text-lg text-zinc-600 dark:text-zinc-300 max-w-3xl mx-auto">
             Experience the real-world problems with traditional financial systems. 
             Try to complete these everyday transactions and discover why blockchain technology matters.
           </p>
@@ -221,12 +221,12 @@ const WhyBlockchainApp: React.FC = () => {
         {/* Progress Bar */}
         <div className="max-w-2xl mx-auto mb-8">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Progress</span>
-            <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+            <span className="text-sm font-medium text-zinc-700 dark:text-zinc-300">Progress</span>
+            <span className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
               Challenge {currentChallengeIndex + 1} of {totalChallenges}
             </span>
           </div>
-          <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+          <div className="w-full bg-zinc-200 dark:bg-zinc-700 rounded-full h-2">
             <div 
               className="bg-blue-600 h-2 rounded-full transition-all duration-500 ease-out"
               style={{ width: `${((currentChallengeIndex + 1) / totalChallenges) * 100}%` }}

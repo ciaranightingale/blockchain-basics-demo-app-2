@@ -44,8 +44,8 @@ function BlockHashingTab({
       {currentTab === 'block-hashing' && (
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-8">
-            <h2 className="text-3xl font-bold text-gray-800 dark:text-white mb-2">Block Hashing</h2>
-            <p className="text-gray-600 dark:text-gray-300">See how block data is structured and hashed to create a unique fingerprint</p>
+            <h2 className="text-3xl font-bold text-zinc-800 dark:text-white mb-2">Block Hashing</h2>
+            <p className="text-zinc-600 dark:text-zinc-300">See how block data is structured and hashed to create a unique fingerprint</p>
           </div>
           <div className="bg-amber-50 dark:bg-amber-900 border border-amber-200 dark:border-amber-700 rounded-lg p-4 mb-6">
             <h4 className="font-semibold text-amber-900 dark:text-amber-200 mb-2">Try this: edit the block data</h4>
@@ -55,21 +55,21 @@ function BlockHashingTab({
             </p>
           </div>
           {/* Block Display */}
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 border-2 border-green-400 dark:border-green-500">
+          <div className="bg-white dark:bg-zinc-800 rounded-lg shadow-md p-6 border-2 border-green-400 dark:border-green-500">
             {/* Block Info */}
             <div className="mb-6">
-              <h3 className="text-xl font-bold mb-4 text-gray-800 dark:text-white">Block Information</h3>
+              <h3 className="text-xl font-bold mb-4 text-zinc-800 dark:text-white">Block Information</h3>
               
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                  <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">
                     Block Number:
                   </label>
                   <input
                     type="number"
                     value={blockData.blockNumber}
                     onChange={(e) => setBlockData(prev => ({ ...prev, blockNumber: parseInt(e.target.value) || 1 }))}
-                    className="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500 text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                    className="w-full p-2 border border-zinc-300 dark:border-zinc-600 rounded-md focus:ring-2 focus:ring-blue-500 text-sm bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white"
                   />
                 </div>
               </div>
@@ -78,22 +78,22 @@ function BlockHashingTab({
             {/* Block Data */}
             <div className="mb-6">              
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">
                   Data (try editing!):
                 </label>
                 <textarea
                   value={blockData.data}
                   onChange={(e) => handleDataChange(e.target.value)}
-                  className="w-full h-32 p-3 border border-gray-300 dark:border-gray-600 rounded-md text-sm font-mono resize-none transition-colors bg-white dark:bg-gray-700 text-gray-900 dark:text-white hover:border-blue-300 dark:hover:border-blue-400 focus:border-blue-500"
+                  className="w-full h-32 p-3 border border-zinc-300 dark:border-zinc-600 rounded-md text-sm font-mono resize-none transition-colors bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white hover:border-blue-300 dark:hover:border-blue-400 focus:border-blue-500"
                   placeholder="Enter any data you want to include in this block..."
                 />
               </div>
             </div>
 
             {/* Hash Block Section */}
-            <div className="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
+            <div className="mt-6 pt-6 border-t border-zinc-200 dark:border-zinc-700">
               <div className="flex items-center justify-between mb-4">
-                <h4 className="text-lg font-bold text-gray-800 dark:text-white">Block Hash Details</h4>
+                <h4 className="text-lg font-bold text-zinc-800 dark:text-white">Block Hash Details</h4>
                 <button
                   onClick={handleHashBlock}
                   className="px-4 py-2 font-medium rounded-lg transition-colors bg-blue-500 hover:bg-blue-600 dark:bg-blue-600 dark:hover:bg-blue-700 text-white"
@@ -111,12 +111,12 @@ function BlockHashingTab({
                   {currentHash}
                 </div>
               ) : (
-                <div className="p-3 rounded-md text-sm border bg-gray-50 dark:bg-gray-700 border-gray-200 dark:border-gray-600 text-gray-500 dark:text-gray-400 text-center">
+                <div className="p-3 rounded-md text-sm border bg-zinc-50 dark:bg-zinc-700 border-zinc-200 dark:border-zinc-600 text-zinc-500 dark:text-zinc-400 text-center">
                   Click "Calculate Hash" to generate the block hash
                 </div>
               )}
               
-              <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
+              <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-2">
                 {isDataModified 
                   ? "⚠️ Data has been modified - hash is now invalid! Click 'Calculate Hash' to update."
                   : "This creates a unique fingerprint of all block data - any change will result in a completely different hash"

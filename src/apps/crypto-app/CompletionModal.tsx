@@ -10,7 +10,7 @@ const CompletionModal = ({ isOpen, onClose }: CompletionModalProps) => {
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-2xl max-w-md w-full transform animate-in zoom-in-95 duration-300 border dark:border-gray-700">
+      <div className="bg-white dark:bg-zinc-800 rounded-xl shadow-2xl max-w-md w-full transform animate-in zoom-in-95 duration-300 border dark:border-zinc-700">
         <div className="p-8 text-center">
           {/* Celebration Header */}
           <div className="relative mb-6">
@@ -25,11 +25,11 @@ const CompletionModal = ({ isOpen, onClose }: CompletionModalProps) => {
             </div>
           </div>
 
-          <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
+          <h2 className="text-3xl font-bold text-zinc-900 dark:text-white mb-4">
             🎉 Congratulations! 🎉
           </h2>
           
-          <p className="text-lg text-gray-600 dark:text-gray-300 mb-6">
+          <p className="text-lg text-zinc-600 dark:text-zinc-300 mb-6">
             You've successfully completed the entire DeFi Demo Suite!
           </p>
 

@@ -1,86 +1,90 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Home, Blocks, Coins, Key, Menu, X, AlertCircle, Book, Github } from 'lucide-react';
+import { Home, Blocks, Coins, Key, Menu, X, AlertCircle, Book, Github, type LucideIcon } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 import { useTheme } from '../contexts/ThemeContext';
 import { useState } from 'react';
+
+interface NavItem {
+  path: string;
+  label: string;
+  icon: LucideIcon;
+  external?: boolean;
+}
+
+const navItems: NavItem[] = [
+  { path: '/', label: 'Home', icon: Home },
+  { path: '/ecdsa', label: 'ECDSA Signatures', icon: Key },
+  { path: '/blockchain', label: 'Proof of Stake Demo', icon: Blocks },
+  { path: '/crypto', label: 'Crypto Demo', icon: Coins },
+  { path: '/why-blockchain', label: 'Why Blockchain', icon: AlertCircle },
+  { path: 'https://updraft.cyfrin.io/', label: 'Cyfrin Updraft', icon: Book, external: true },
+  { path: 'https://github.com/Cyfrin/blockchain-basics-demo-app', label: 'GitHub', icon: Github, external: true },
+];
 
 const Navigation = () => {
   const location = useLocation();
   const { isDarkMode } = useTheme();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  const navItems = [
-    { path: '/', label: 'Home', icon: Home },
-    { path: '/why-blockchain', label: 'Why Blockchain', icon: AlertCircle },
-    { path: '/blockchain', label: 'Blockchain Demo', icon: Blocks },
-    { path: '/crypto', label: 'Crypto Demo', icon: Coins },
-    { path: '/ecdsa', label: 'ECDSA Signatures', icon: Key },
-    { path: 'https://updraft.cyfrin.io/', label: 'Cyfrin Updraft', icon: Book, external: true },
-    { path: 'https://github.com/Cyfrin/blockchain-basics-demo-app', label: 'GitHub', icon: Github, external: true },
-  ];
+  const linkBase =
+    'flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors';
+  const inactive =
+    'text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:text-white dark:hover:bg-white/5';
+  const active =
+    'text-zinc-900 bg-zinc-100 dark:text-white dark:bg-white/10';
 
   return (
-    <nav className="bg-white/95 backdrop-blur dark:bg-gray-800/95 shadow-lg border-b border-gray-200 dark:border-gray-700 transition-all">
+    <nav className="sticky top-0 z-40 border-b border-zinc-200 bg-white/80 backdrop-blur-md dark:border-white/10 dark:bg-zinc-950/80">
       <div className="container mx-auto px-4">
-        <div className="flex justify-between items-center h-16">
-          <Link to="/" className="flex items-center space-x-3">
-            <img 
-              src={isDarkMode ? "/cyfrin-white.png" : "/cyfrin.png"}
-              alt="Cyfrin Logo" 
-              className="w-8 h-8 object-contain"
+        <div className="flex h-16 items-center justify-between">
+          <Link to="/" className="flex items-center gap-3">
+            <img
+              src={isDarkMode ? '/cyfrin-white.png' : '/cyfrin.png'}
+              alt="Cyfrin"
+              className="h-8 w-8 object-contain"
             />
-            <span className="text-xl font-bold text-gray-800 dark:text-white hidden sm:block">
-              Updraft Learning Hub
-            </span>
-            <span className="text-lg font-bold text-gray-800 dark:text-white sm:hidden">
-              BLH
+            <span className="text-base font-semibold tracking-tight text-zinc-900 dark:text-white">
+              Learning Hub
             </span>
           </Link>
-          
+
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-6">
-            <div className="flex space-x-4">
-              {navItems.map(({ path, label, icon: Icon, external }) => {
-                if (external) {
-                  return (
-                    <a
-                      key={path}
-                      href={path}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center space-x-2 px-3 py-2 rounded-lg text-sm font-medium transition-all text-gray-600 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-300 dark:hover:text-white dark:hover:bg-gray-700"
-                    >
-                      <Icon size={16} />
-                      <span className="hidden lg:block">{label}</span>
-                    </a>
-                  );
-                } else {
-                  return (
-                    <Link
-                      key={path}
-                      to={path}
-                      className={`flex items-center space-x-2 px-3 py-2 rounded-lg text-sm font-medium transition-all ${
-                        location.pathname === path
-                          ? 'bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300'
-                          : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-300 dark:hover:text-white dark:hover:bg-gray-700'
-                      }`}
-                    >
-                      <Icon size={16} />
-                      <span className="hidden lg:block">{label}</span>
-                    </Link>
-                  );
-                }
-              })}
+          <div className="hidden items-center gap-2 md:flex">
+            {navItems.map(({ path, label, icon: Icon, external }) =>
+              external ? (
+                <a
+                  key={path}
+                  href={path}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${linkBase} ${inactive}`}
+                >
+                  <Icon size={16} />
+                  <span className="hidden lg:block">{label}</span>
+                </a>
+              ) : (
+                <Link
+                  key={path}
+                  to={path}
+                  className={`${linkBase} ${location.pathname === path ? active : inactive}`}
+                >
+                  <Icon size={16} />
+                  <span className="hidden lg:block">{label}</span>
+                </Link>
+              )
+            )}
+            <div className="ml-1 border-l border-zinc-200 pl-2 dark:border-white/10">
+              <ThemeToggle />
             </div>
-            <ThemeToggle />
           </div>
 
           {/* Mobile Navigation */}
-          <div className="md:hidden flex items-center space-x-3">
+          <div className="flex items-center gap-2 md:hidden">
             <ThemeToggle />
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="p-2 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
+              aria-label="Toggle menu"
+              className="rounded-lg p-2 text-zinc-600 transition-colors hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-white/5"
             >
               {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
@@ -89,41 +93,33 @@ const Navigation = () => {
 
         {/* Mobile Menu Dropdown */}
         {isMobileMenuOpen && (
-          <div className="md:hidden border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800">
-            <div className="px-4 py-3 space-y-1">
-              {navItems.map(({ path, label, icon: Icon, external }) => {
-                if (external) {
-                  return (
-                    <a
-                      key={path}
-                      href={path}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="flex items-center space-x-3 px-3 py-3 rounded-lg text-base font-medium transition-all text-gray-600 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-300 dark:hover:text-white dark:hover:bg-gray-700"
-                    >
-                      <Icon size={20} />
-                      <span>{label}</span>
-                    </a>
-                  );
-                } else {
-                  return (
-                    <Link
-                      key={path}
-                      to={path}
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className={`flex items-center space-x-3 px-3 py-3 rounded-lg text-base font-medium transition-all ${
-                        location.pathname === path
-                          ? 'bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300'
-                          : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-300 dark:hover:text-white dark:hover:bg-gray-700'
-                      }`}
-                    >
-                      <Icon size={20} />
-                      <span>{label}</span>
-                    </Link>
-                  );
-                }
-              })}
+          <div className="border-t border-zinc-200 py-3 dark:border-white/10 md:hidden">
+            <div className="space-y-1">
+              {navItems.map(({ path, label, icon: Icon, external }) =>
+                external ? (
+                  <a
+                    key={path}
+                    href={path}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className={`${linkBase} ${inactive} px-3 py-3 text-base`}
+                  >
+                    <Icon size={20} />
+                    <span>{label}</span>
+                  </a>
+                ) : (
+                  <Link
+                    key={path}
+                    to={path}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className={`${linkBase} px-3 py-3 text-base ${location.pathname === path ? active : inactive}`}
+                  >
+                    <Icon size={20} />
+                    <span>{label}</span>
+                  </Link>
+                )
+              )}
             </div>
           </div>
         )}
