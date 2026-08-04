@@ -45,48 +45,70 @@ const ChallengeCard = ({
   getIcon,
   challenges
 }: ChallengeCardProps) => {
+  const isFirst = currentIndex === 0;
+  const isLast = currentIndex === totalChallenges - 1;
+
+  const dots = (
+    <div className="flex flex-wrap items-center justify-center gap-2">
+      {challenges.map((_, index) => (
+        <button
+          key={index}
+          onClick={() => onNavigate(index)}
+          aria-label={`Go to challenge ${index + 1}`}
+          className={`h-2.5 w-2.5 rounded-full transition-all ${
+            index === currentIndex
+              ? 'bg-blue-600 ring-2 ring-blue-600/30'
+              : challenges[index].completed
+              ? 'bg-emerald-500'
+              : 'bg-zinc-300 hover:bg-zinc-400 dark:bg-zinc-600 dark:hover:bg-zinc-500'
+          }`}
+        />
+      ))}
+    </div>
+  );
+
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
+    <div className="overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm dark:border-white/10 dark:bg-white/[0.03]">
       {/* Challenge Header */}
       <div className={`${getColorClass(currentIndex)} p-4 text-white`}>
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-3">
           <h3 className="text-lg font-semibold">{challenge.title}</h3>
           {challenge.completed && (
-            <CheckCircle size={20} className="text-white" />
+            <CheckCircle size={20} className="shrink-0 text-white" />
           )}
         </div>
       </div>
 
       {/* Challenge Content */}
-      <div className="p-6">
-        <p className="text-gray-600 dark:text-gray-300 mb-4">
+      <div className="p-5 sm:p-6">
+        <p className="mb-4 text-zinc-600 dark:text-zinc-300">
           {challenge.description}
         </p>
 
-        <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-4 mb-4">
-          <p className="text-sm text-gray-700 dark:text-gray-300 italic">
+        <div className="mb-4 rounded-lg bg-zinc-50 p-4 dark:bg-white/5">
+          <p className="text-sm italic text-zinc-700 dark:text-zinc-300">
             {challenge.scenario}
           </p>
         </div>
 
         {/* Recipient Info */}
-        <div className="flex items-center space-x-3 mb-4 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+        <div className="mb-4 flex items-center gap-3 rounded-lg bg-blue-50 p-3 dark:bg-blue-500/10">
           <span className="text-2xl">{getIcon(challenge.recipient.type)}</span>
           <div>
-            <p className="font-medium text-gray-900 dark:text-white">
+            <p className="font-medium text-zinc-900 dark:text-white">
               {challenge.recipient.name}
             </p>
-            <p className="text-sm text-gray-600 dark:text-gray-400">
+            <p className="text-sm text-zinc-600 dark:text-zinc-400">
               {challenge.recipient.location}
             </p>
           </div>
         </div>
 
         {/* Amount and Action */}
-        <div className="flex items-center justify-between mb-6">
-          <div className="flex items-center space-x-2">
-            <DollarSign size={20} className="text-green-600" />
-            <span className="text-xl font-bold text-gray-900 dark:text-white">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <DollarSign size={20} className="text-emerald-600 dark:text-emerald-400" />
+            <span className="text-xl font-bold text-zinc-900 dark:text-white">
               {challenge.amount}
             </span>
           </div>
@@ -94,12 +116,12 @@ const ChallengeCard = ({
           <button
             onClick={onAttemptTransfer}
             disabled={isProcessing || challenge.completed}
-            className={`px-6 py-2 rounded-lg font-medium transition-all ${
+            className={`rounded-lg px-6 py-2 font-medium transition-all ${
               challenge.completed
-                ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                ? 'cursor-not-allowed bg-zinc-200 text-zinc-500 dark:bg-white/5 dark:text-zinc-500'
                 : isProcessing
-                ? 'bg-gray-400 text-white cursor-not-allowed'
-                : 'bg-blue-600 hover:bg-blue-700 text-white'
+                ? 'cursor-not-allowed bg-zinc-400 text-white'
+                : 'bg-blue-600 text-white hover:bg-blue-700'
             }`}
           >
             {challenge.completed
@@ -112,48 +134,36 @@ const ChallengeCard = ({
         </div>
 
         {/* Navigation */}
-        <div className="flex items-center justify-between pt-4 border-t border-gray-200 dark:border-gray-600">
-          <button
-            onClick={onPrevious}
-            disabled={currentIndex === 0}
-            className={`flex items-center space-x-2 px-4 py-2 rounded-lg font-medium transition-all ${
-              currentIndex === 0
-                ? 'bg-gray-200 text-gray-400 cursor-not-allowed dark:bg-gray-700 dark:text-gray-500'
-                : 'bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600'
-            }`}
-          >
-            <ChevronLeft size={16} />
-            <span>Previous</span>
-          </button>
+        <div className="space-y-4 border-t border-zinc-200 pt-4 dark:border-white/10">
+          <div className="flex justify-center">{dots}</div>
 
-          <div className="flex space-x-2">
-            {challenges.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => onNavigate(index)}
-                className={`w-3 h-3 rounded-full transition-all ${
-                  index === currentIndex
-                    ? 'bg-blue-600'
-                    : challenges[index].completed
-                    ? 'bg-green-500'
-                    : 'bg-gray-300 dark:bg-gray-600'
-                }`}
-              />
-            ))}
+          <div className="flex items-center gap-3">
+            <button
+              onClick={onPrevious}
+              disabled={isFirst}
+              className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-4 py-2 font-medium transition-all ${
+                isFirst
+                  ? 'cursor-not-allowed bg-zinc-100 text-zinc-400 dark:bg-white/5 dark:text-zinc-600'
+                  : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-white/10 dark:text-zinc-200 dark:hover:bg-white/20'
+              }`}
+            >
+              <ChevronLeft size={16} />
+              <span>Previous</span>
+            </button>
+
+            <button
+              onClick={onNext}
+              disabled={isLast || !challenge.completed}
+              className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-4 py-2 font-medium transition-all ${
+                isLast || !challenge.completed
+                  ? 'cursor-not-allowed bg-zinc-100 text-zinc-400 dark:bg-white/5 dark:text-zinc-600'
+                  : 'bg-blue-600 text-white hover:bg-blue-700'
+              }`}
+            >
+              <span>Next</span>
+              <ChevronRight size={16} />
+            </button>
           </div>
-
-          <button
-            onClick={onNext}
-            disabled={currentIndex === totalChallenges - 1 || !challenge.completed}
-            className={`flex items-center space-x-2 px-4 py-2 rounded-lg font-medium transition-all ${
-              currentIndex === totalChallenges - 1 || !challenge.completed
-                ? 'bg-gray-200 text-gray-400 cursor-not-allowed dark:bg-gray-700 dark:text-gray-500'
-                : 'bg-blue-600 hover:bg-blue-700 text-white'
-            }`}
-          >
-            <span>Next</span>
-            <ChevronRight size={16} />
-          </button>
         </div>
       </div>
     </div>

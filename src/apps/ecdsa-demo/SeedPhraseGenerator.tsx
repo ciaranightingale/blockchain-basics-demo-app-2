@@ -34,18 +34,18 @@ export default function SeedPhraseGenerator({ onSeedPhraseGenerated }: SeedPhras
   };
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 border border-gray-200 dark:border-gray-700">
-      <h2 className="text-2xl font-bold text-gray-800 dark:text-white mb-4">
+    <div className="bg-white dark:bg-zinc-800 rounded-lg shadow-lg p-6 border border-zinc-200 dark:border-zinc-700">
+      <h2 className="text-2xl font-bold text-zinc-800 dark:text-white mb-4">
         1. Generate Seed Phrase
       </h2>
-      <p className="text-gray-600 dark:text-gray-300 mb-6">
+      <p className="text-zinc-600 dark:text-zinc-300 mb-6">
         Generate a 12-word seed phrase that will be used to derive multiple private keys.
       </p>
 
       <div className="space-y-4">
         <button
           onClick={generateSeedPhrase}
-          className="flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-6 rounded-md transition-colors duration-200 border border-blue-600 hover:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+          className="flex w-full justify-center sm:w-auto sm:justify-start items-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-6 rounded-md transition-colors duration-200 border border-blue-600 hover:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
         >
           <RefreshCw size={20} />
           <span>Generate New Seed Phrase</span>
@@ -53,36 +53,36 @@ export default function SeedPhraseGenerator({ onSeedPhraseGenerated }: SeedPhras
 
         {seedPhrase && (
           <div className="space-y-3">
-            <div className="bg-gray-50 dark:bg-gray-900 border border-gray-300 dark:border-gray-600 rounded-md p-4">
+            <div className="bg-zinc-50 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-600 rounded-md p-4">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                <span className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
                   Seed Phrase (12 words)
                 </span>
                 <div className="flex space-x-2">
                   <button
                     onClick={toggleVisibility}
-                    className="p-1 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors"
+                    className="p-1 text-zinc-500 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200 transition-colors"
                     title={isVisible ? 'Hide seed phrase' : 'Show seed phrase'}
                   >
                     {isVisible ? <EyeOff size={16} /> : <Eye size={16} />}
                   </button>
                   <button
                     onClick={copySeedPhrase}
-                    className="p-1 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors"
+                    className="p-1 text-zinc-500 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200 transition-colors"
                     title="Copy to clipboard"
                   >
                     <Copy size={16} />
                   </button>
                 </div>
               </div>
-              <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
                 {seedPhrase.split(' ').map((word: string, index: number) => (
                   <div
                     key={index}
-                    className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded px-2 py-1 text-center text-sm font-mono"
+                    className="flex items-baseline gap-1 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-600 rounded px-2 py-1 text-xs sm:text-sm font-mono"
                   >
-                    <span className="text-gray-500 dark:text-gray-400 text-xs mr-1">{index + 1}.</span>
-                    <span className="text-gray-800 dark:text-gray-200">
+                    <span className="text-zinc-500 dark:text-zinc-400 text-xs shrink-0">{index + 1}.</span>
+                    <span className="min-w-0 break-all text-zinc-800 dark:text-zinc-200">
                       {isVisible ? word : '••••••'}
                     </span>
                   </div>

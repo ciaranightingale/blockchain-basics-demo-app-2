@@ -79,12 +79,12 @@ export default function MultiplePrivateKeys({
 
   if (!seedPhrase) {
     return (
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 border border-gray-200 dark:border-gray-700">
-        <h2 className="text-2xl font-bold text-gray-800 dark:text-white mb-4">
+      <div className="bg-white dark:bg-zinc-800 rounded-lg shadow-lg p-6 border border-zinc-200 dark:border-zinc-700">
+        <h2 className="text-2xl font-bold text-zinc-800 dark:text-white mb-4">
           2. Derive Private Keys
         </h2>
-        <div className="bg-gray-100 dark:bg-gray-700 rounded-lg p-6 border border-gray-200 dark:border-gray-600">
-          <p className="text-gray-600 dark:text-gray-400 text-center">
+        <div className="bg-zinc-100 dark:bg-zinc-700 rounded-lg p-6 border border-zinc-200 dark:border-zinc-600">
+          <p className="text-zinc-600 dark:text-zinc-400 text-center">
             Generate a seed phrase first to derive multiple private keys.
           </p>
         </div>
@@ -93,11 +93,11 @@ export default function MultiplePrivateKeys({
   }
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 border border-gray-200 dark:border-gray-700">
-      <h2 className="text-2xl font-bold text-gray-800 dark:text-white mb-4">
+    <div className="bg-white dark:bg-zinc-800 rounded-lg shadow-lg p-6 border border-zinc-200 dark:border-zinc-700">
+      <h2 className="text-2xl font-bold text-zinc-800 dark:text-white mb-4">
         2. Derive Private Keys
       </h2>
-      <p className="text-gray-600 dark:text-gray-300 mb-6">
+      <p className="text-zinc-600 dark:text-zinc-300 mb-6">
         Derive multiple private keys from your seed phrase.
         This creates multiple accounts from a single seed phrase.
       </p>
@@ -105,7 +105,7 @@ export default function MultiplePrivateKeys({
       <div className="space-y-4">
         <button
           onClick={derivePrivateKey}
-          className="flex items-center space-x-2 bg-green-600 hover:bg-green-700 text-white font-medium py-3 px-6 rounded-md transition-colors duration-200 border border-green-600 hover:border-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2"
+          className="flex w-full justify-center sm:w-auto sm:justify-start items-center space-x-2 bg-green-600 hover:bg-green-700 text-white font-medium py-3 px-6 rounded-md transition-colors duration-200 border border-green-600 hover:border-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2"
         >
           <Plus size={20} />
           <span>Add Private Key (Account {privateKeys.length})</span>
@@ -113,23 +113,23 @@ export default function MultiplePrivateKeys({
 
         {privateKeys.length > 0 && (
           <div className="space-y-3">
-            <h3 className="text-lg font-semibold text-gray-800 dark:text-white">
+            <h3 className="text-lg font-semibold text-zinc-800 dark:text-white">
               Derived Private Keys ({privateKeys.length})
             </h3>
 
             {privateKeys.map((privateKey) => (
               <div
                 key={privateKey.id}
-                className="bg-gray-50 dark:bg-gray-900 border border-gray-300 dark:border-gray-600 rounded-md p-4"
+                className="bg-zinc-50 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-600 rounded-md p-4"
               >
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-sm font-bold text-gray-700 dark:text-gray-300">
+                  <span className="text-sm font-bold text-zinc-700 dark:text-zinc-300">
                     Account {privateKey.index}
                   </span>
                   <div className="flex space-x-2">
                     <button
                       onClick={() => toggleVisibility(privateKey.id)}
-                      className="p-1 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors"
+                      className="p-1 text-zinc-500 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200 transition-colors"
                       title={
                         isVisible(privateKey.id)
                           ? "Hide private key"
@@ -146,7 +146,7 @@ export default function MultiplePrivateKeys({
                       onClick={() =>
                         copyPrivateKey(privateKey.key, privateKey.id)
                       }
-                      className="p-1 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors"
+                      className="p-1 text-zinc-500 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200 transition-colors"
                       title="Copy private key"
                     >
                       <Copy size={16} />
@@ -161,8 +161,8 @@ export default function MultiplePrivateKeys({
                   </div>
                 </div>
 
-                <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded px-3 py-2">
-                  <span className="font-mono text-sm text-gray-800 dark:text-gray-200 break-all">
+                <div className="bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-600 rounded px-3 py-2">
+                  <span className="font-mono text-sm text-zinc-800 dark:text-zinc-200 break-all">
                     {isVisible(privateKey.id) ? privateKey.key : "•".repeat(66)}
                   </span>
                 </div>
