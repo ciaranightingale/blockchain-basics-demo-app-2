@@ -6,69 +6,14 @@ import BlockchainTab from './BlockchainTab';
 import ValidatorsTab from './ValidatorsTab';
 import BlockSigningTab from './BlockSigningTab';
 import { ToastProvider, useToast } from './components/Toast';
-
-// Type definitions
-interface Transaction {
-  id: number;
-  from: string;
-  to: string;
-  amount: string;
-  fee: string;
-}
-
-export interface Validator {
-  id: string;
-  address: string;
-  name: string;
-  stake: number;
-  isActive: boolean;
-  isMalicious: boolean;
-  slashingRisk: number;
-  rewards: number;
-  uptime: number;
-}
-
-interface Block {
-  block: number;
-  data: string;
-  prevHash: string;
-  hash: string;
-  signedHash: string;
-  validator: string;
-  attestations: number;
-  finalized: boolean;
-  isValid: boolean | 'unsigned';
-  attested?: boolean;
-  isMalicious?: boolean;
-  transactions?: Transaction[];
-  consensusPercentage?: number;
-}
-
-interface Proposal {
-  blockNumber: number;
-  proposer: string;
-  transactions: Transaction[];
-  data: string;
-  prevHash: string;
-  hash: string;
-  attestations: Vote[];
-  timestamp: number;
-  block?: number;
-  validator?: string;
-  votes?: Record<string, 'approve' | 'reject' | null>;
-  status?: 'pending' | 'approved' | 'rejected';
-}
-
-interface Vote {
-  validatorName: string;
-  stake: number;
-  isMalicious: boolean;
-  voteType: 'approve' | 'reject';
-}
-
-interface DecentralizedBlockchain {
-  [key: string]: Block[];
-}
+import type {
+  Transaction,
+  Validator,
+  Block,
+  Proposal,
+  Vote,
+  DecentralizedBlockchain,
+} from './types';
 
 const EthereumPoSDemo = () => {
   const [currentTab, setCurrentTab] = useState<string>('hash');
@@ -188,6 +133,9 @@ const EthereumPoSDemo = () => {
     };
     
     initializeBlockchain();
+    // Runs once on mount to seed the demo blockchain. Re-running on validator/helper
+    // changes would reset the user's progress, so the empty dependency list is intentional.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   
   
@@ -579,16 +527,16 @@ const EthereumPoSDemo = () => {
   return (
     <div className="min-h-screen">
       <div className="container mx-auto px-4 py-8">
-        <h1 className="text-4xl font-bold text-center mb-2 text-gray-800 dark:text-white">
+        <h1 className="text-4xl font-bold text-center mb-2 text-zinc-800 dark:text-white">
           Ethereum Proof of Stake Demo
         </h1>
-        <p className="text-center text-gray-600 dark:text-slate-300 mb-8">
+        <p className="text-center text-zinc-600 dark:text-slate-300 mb-8">
           Interactive demonstration of Ethereum's PoS consensus mechanism
         </p>
         
         {/* Navigation Tabs */}
         <div className="flex justify-center mb-8">
-          <nav className="flex flex-wrap justify-center space-x-1 bg-white dark:bg-slate-800 rounded-lg p-1 shadow-md border border-gray-200 dark:border-slate-700">
+          <nav className="flex flex-wrap justify-center space-x-1 bg-white dark:bg-slate-800 rounded-lg p-1 shadow-md border border-zinc-200 dark:border-slate-700">
             {tabs.map((tab) => (
               <button
                 key={tab.id}
@@ -596,7 +544,7 @@ const EthereumPoSDemo = () => {
                 className={`px-4 py-3 rounded-md font-medium transition-all text-sm ${
                   currentTab === tab.id
                     ? 'bg-blue-500 text-white shadow-md'
-                    : 'text-gray-600 dark:text-slate-300 hover:text-gray-800 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-slate-700'
+                    : 'text-zinc-600 dark:text-slate-300 hover:text-zinc-800 dark:hover:text-white hover:bg-zinc-50 dark:hover:bg-slate-700'
                 }`}
               >
                 {tab.label}

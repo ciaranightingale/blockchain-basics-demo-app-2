@@ -5,6 +5,16 @@ interface BlockSigningTabProps {
   calculateHash: (input: string) => Promise<string>;
 }
 
+/** Illustrative signature over a single block (not a real cryptographic signature). */
+interface BlockSignature {
+  hash: string;
+  blockNumber: number;
+  data: string;
+  validator: string;
+  timestamp: number;
+  signedAt: string;
+}
+
 function BlockSigningTab({ 
   currentTab, 
   calculateHash
@@ -19,7 +29,7 @@ function BlockSigningTab({
   });
   
   const [currentHash, setCurrentHash] = useState<string>('');
-  const [signature, setSignature] = useState<any>(null);
+  const [signature, setSignature] = useState<BlockSignature | null>(null);
   const [isValid, setIsValid] = useState<boolean>(true);
   const [isHashExplicitlyCalculated, setIsHashExplicitlyCalculated] = useState<boolean>(false);
 
@@ -76,8 +86,8 @@ function BlockSigningTab({
       {currentTab === 'block-signing' && (
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-8">
-            <h2 className="text-3xl font-bold text-gray-800 dark:text-white mb-2">Block Signing</h2>
-            <p className="text-gray-600 dark:text-gray-300">Sign individual blocks and see how data changes affect signatures</p>
+            <h2 className="text-3xl font-bold text-zinc-800 dark:text-white mb-2">Block Signing</h2>
+            <p className="text-zinc-600 dark:text-zinc-300">Sign individual blocks and see how data changes affect signatures</p>
           </div>
           <div className="bg-amber-50 dark:bg-amber-900 border border-amber-200 dark:border-amber-700 rounded-lg p-4 mb-6">
             <h4 className="font-semibold text-amber-900 dark:text-amber-200 mb-2">Try this: edit the block data</h4>
@@ -91,25 +101,25 @@ function BlockSigningTab({
             
           </div>
           {/* Block Display */}
-          <div className={`bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 border-2 transition-colors ${
+          <div className={`bg-white dark:bg-zinc-800 rounded-lg shadow-md p-6 border-2 transition-colors ${
             isValid 
               ? 'border-green-400 dark:border-green-500' 
               : 'border-red-400 dark:border-red-500'
           }`}>
             {/* Block Info */}
             <div className="mb-6">
-              <h3 className="text-xl font-bold mb-4 text-gray-800 dark:text-white">Block Information</h3>
+              <h3 className="text-xl font-bold mb-4 text-zinc-800 dark:text-white">Block Information</h3>
               
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                  <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">
                     Block Number:
                   </label>
                   <input
                     type="number"
                     value={blockData.blockNumber}
                     onChange={(e) => setBlockData(prev => ({ ...prev, blockNumber: parseInt(e.target.value) || 1 }))}
-                    className="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500 text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                    className="w-full p-2 border border-zinc-300 dark:border-zinc-600 rounded-md focus:ring-2 focus:ring-blue-500 text-sm bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white"
                   />
                 </div>
               </div>
@@ -118,15 +128,15 @@ function BlockSigningTab({
             {/* Transaction Data */}
             <div className="mb-6">              
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">
                   Transactions (try editing!):
                 </label>
                 <textarea
                   value={blockData.data}
                   onChange={(e) => handleDataChange(e.target.value)}
-                  className={`w-full h-32 p-3 border rounded-md text-sm font-mono resize-none transition-colors bg-white dark:bg-gray-700 text-gray-900 dark:text-white ${
+                  className={`w-full h-32 p-3 border rounded-md text-sm font-mono resize-none transition-colors bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white ${
                     isValid 
-                      ? 'border-gray-300 dark:border-gray-600 hover:border-blue-300 dark:hover:border-blue-400 focus:border-blue-500' 
+                      ? 'border-zinc-300 dark:border-zinc-600 hover:border-blue-300 dark:hover:border-blue-400 focus:border-blue-500' 
                       : 'border-red-300 dark:border-red-500 bg-red-50 dark:bg-red-900/20 text-red-800 dark:text-red-300'
                   }`}
                   placeholder="Enter transaction data..."
@@ -135,8 +145,8 @@ function BlockSigningTab({
             </div>
 
             {/* Current Hash */}
-            <div className="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
-              <h4 className="text-lg font-bold mb-3 text-gray-800 dark:text-white">Current Block Hash</h4>
+            <div className="mt-6 pt-6 border-t border-zinc-200 dark:border-zinc-700">
+              <h4 className="text-lg font-bold mb-3 text-zinc-800 dark:text-white">Current Block Hash</h4>
               <div className={`p-3 rounded-md font-mono text-sm break-all ${
                 isValid 
                   ? 'bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-700 text-green-800 dark:text-green-300'
@@ -144,15 +154,15 @@ function BlockSigningTab({
               }`}>
                 {currentHash || 'Calculating...'}
               </div>
-              <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
+              <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-2">
                 Hash updates automatically as you edit block data
               </p>
             </div>
 
             {/* Signature Section */}
-            <div className="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
+            <div className="mt-6 pt-6 border-t border-zinc-200 dark:border-zinc-700">
               <div className="flex items-center justify-between mb-4">
-                <h4 className="text-lg font-bold text-gray-800 dark:text-white">Block Signature</h4>
+                <h4 className="text-lg font-bold text-zinc-800 dark:text-white">Block Signature</h4>
                 <button
                   onClick={handleSignBlock}
                   className={`px-4 py-2 font-medium rounded-lg transition-colors ${
@@ -210,7 +220,7 @@ function BlockSigningTab({
                   )}
                 </div>
               ) : (
-                <div className="p-4 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg text-center text-gray-600 dark:text-gray-300">
+                <div className="p-4 bg-zinc-50 dark:bg-zinc-700 border border-zinc-200 dark:border-zinc-600 rounded-lg text-center text-zinc-600 dark:text-zinc-300">
                   <p>No signature yet. Click "Hash & Sign Block" to create a cryptographic signature.</p>
                 </div>
               )}

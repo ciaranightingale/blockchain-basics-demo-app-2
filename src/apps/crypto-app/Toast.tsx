@@ -74,7 +74,7 @@ const Toast = ({
         </div>
         <button
           onClick={onClose}
-          className="ml-4 inline-flex text-gray-400 hover:text-gray-600 focus:outline-none"
+          className="ml-4 inline-flex text-zinc-400 hover:text-zinc-600 focus:outline-none"
         >
           <X className="w-4 h-4" />
         </button>
@@ -83,7 +83,8 @@ const Toast = ({
   );
 };
 
-// Hook for managing toasts
+// Hook for managing toasts — intentionally co-located with the Toast component.
+// eslint-disable-next-line react-refresh/only-export-components
 export const useToast = () => {
   const [toast, setToast] = useState({
     isVisible: false,

@@ -88,7 +88,7 @@ const Toast = ({ toast, onClose }: ToastProps) => {
         </div>
         <button
           onClick={() => onClose(toast.id)}
-          className="ml-4 inline-flex text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 focus:outline-none"
+          className="ml-4 inline-flex text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300 focus:outline-none"
         >
           <X className="w-4 h-4" />
         </button>
@@ -159,4 +159,6 @@ const useToast = (): ToastContextType => {
   return context;
 };
 
+// Provider and its consumer hook are intentionally co-located.
+// eslint-disable-next-line react-refresh/only-export-components
 export { ToastProvider, useToast };

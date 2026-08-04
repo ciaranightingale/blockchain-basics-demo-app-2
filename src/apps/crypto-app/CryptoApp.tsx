@@ -48,11 +48,6 @@ const CryptoDemoApp = () => {
   ];
 
   // Check if all required actions are completed
-  const isFullyCompleted = (): boolean => {
-    const { wallet, dex, staking } = completedActions;
-    return wallet && dex && staking.staked && staking.claimed;
-  };
-
   // Check completion status for each demo
   const getDemoCompletionStatus = (demoId: string): boolean => {
     const statusMap: Record<string, boolean> = {
@@ -86,12 +81,15 @@ const CryptoDemoApp = () => {
 
   // Check if we should show completion modal
   useEffect(() => {
-    if (isFullyCompleted() && !hasShownCompletion) {
+    const { wallet, dex, staking } = completedActions;
+    const fullyCompleted = wallet && dex && staking.staked && staking.claimed;
+    if (fullyCompleted && !hasShownCompletion) {
       // Add a small delay for better UX
-      setTimeout(() => {
+      const timer = setTimeout(() => {
         setShowCompletionModal(true);
         setHasShownCompletion(true);
       }, 1000);
+      return () => clearTimeout(timer);
     }
   }, [completedActions, hasShownCompletion]);
 
@@ -117,16 +115,16 @@ const CryptoDemoApp = () => {
     <ToastProvider>
       <div className="min-h-screen pb-32">
         <div className="container mx-auto px-4 py-6 sm:py-8">
-          <h1 className="text-3xl sm:text-4xl font-bold text-center mb-2 text-gray-800 dark:text-white">
+          <h1 className="text-3xl sm:text-4xl font-bold text-center mb-2 text-zinc-800 dark:text-white">
             Crypto Demo
           </h1>
-          <p className="text-center text-gray-600 dark:text-gray-300 mb-6 sm:mb-8 text-sm sm:text-base">
+          <p className="text-center text-zinc-600 dark:text-zinc-300 mb-6 sm:mb-8 text-sm sm:text-base">
             Interactive demonstrations of crypto wallets, DEX trading, and DeFi staking
           </p>
           
           {/* Central Tab Navigation */}
           <div className="flex justify-center mb-6 sm:mb-8">
-            <nav className="inline-flex flex-wrap justify-center gap-1 bg-white dark:bg-gray-800 rounded-lg p-1 shadow-md border dark:border-gray-700">
+            <nav className="inline-flex flex-wrap justify-center gap-1 bg-white dark:bg-zinc-800 rounded-lg p-1 shadow-md border dark:border-zinc-700">
               {demos.map((demo, index) => (
                 <button
                   key={demo.id}
@@ -134,7 +132,7 @@ const CryptoDemoApp = () => {
                   className={`px-4 py-3 rounded-md font-medium transition-all text-sm ${
                     currentDemo === index
                       ? 'bg-blue-500 text-white shadow-md'
-                      : 'text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-gray-700'
+                      : 'text-zinc-600 dark:text-zinc-300 hover:text-zinc-800 dark:hover:text-white hover:bg-zinc-50 dark:hover:bg-zinc-700'
                   }`}
                 >
                   {demo.title}

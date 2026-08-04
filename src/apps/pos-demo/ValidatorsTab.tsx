@@ -1,21 +1,29 @@
 import { useState, useEffect } from 'react';
 import { useToast } from './components/Toast';
+import type {
+  Validator,
+  Proposal,
+  Vote,
+  Transaction,
+  Block,
+  BlockSignature,
+} from './types';
 
 interface ValidatorsTabProps {
   currentTab: string;
-  validators: any[];
-  setValidators: (validators: any[]) => void;
-  pendingProposal: any;
+  validators: Validator[];
+  setValidators: (validators: Validator[]) => void;
+  pendingProposal: Proposal | null;
   handleProposeBlockDecentralized: () => void;
   handleVoteBlock: (validatorName: string, voteType: 'approve' | 'reject') => void;
-  validatorVotes: Record<string, any>;
+  validatorVotes: Record<string, Vote | null>;
   selectedProposer: string;
   setSelectedProposer: (proposer: string) => void;
   autoSelectedValidator: string;
-  pendingTransactions: any[];
+  pendingTransactions: Transaction[];
   selectedTransactions: number[];
   handleTxSelection: (txId: number, isSelected: boolean) => void;
-  blockchain: any[];
+  blockchain: Block[];
   calculateHash: (input: string) => Promise<string>;
   handleDataChange: (blockIndex: number, newData: string) => void;
   handleValidateBlock: (blockIndex: number) => void;
@@ -48,7 +56,7 @@ function ValidatorsTab({
   
   // Block proposal hash and signature state
   const [currentHash, setCurrentHash] = useState<string>('');
-  const [signature, setSignature] = useState<any>(null);
+  const [signature, setSignature] = useState<BlockSignature | null>(null);
 
   // Calculate hash automatically when selected transactions change
   useEffect(() => {
@@ -58,7 +66,7 @@ function ValidatorsTab({
         const proposer = selectedProposer || autoSelectedValidator;
         const transactionData = selectedTransactions
           .map(txId => pendingTransactions.find(tx => tx.id === txId))
-          .filter(tx => tx)
+          .filter((tx): tx is Transaction => tx !== undefined)
           .map(tx => `${tx.from}→${tx.to}: ${tx.amount}`)
           .join('\n');
         
@@ -109,12 +117,14 @@ function ValidatorsTab({
         return;
       }
       
-      const newValidator = {
+      const newValidator: Validator = {
         id: Math.random().toString(16).substring(2, 8),
         address: `0x${Math.random().toString(16).substring(2, 8)}...`,
         name: newValidatorName,
         stake: newValidatorStake,
         isActive: true,
+        isMalicious: false,
+        slashingRisk: 0,
         rewards: 0,
         uptime: 100
       };
@@ -223,8 +233,8 @@ function ValidatorsTab({
       {currentTab === 'validators' && (
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-8">
-            <h2 className="text-3xl font-bold text-gray-800 dark:text-white mb-2">Validators</h2>
-            <p className="text-gray-600 dark:text-gray-300">Manage validators and see how they participate in consensus. Stake up to 2048 ETH per validator.</p>
+            <h2 className="text-3xl font-bold text-zinc-800 dark:text-white mb-2">Validators</h2>
+            <p className="text-zinc-600 dark:text-zinc-300">Manage validators and see how they participate in consensus. Stake up to 2048 ETH per validator.</p>
           </div>
 
           {/* Step-by-Step Guide */}
@@ -270,10 +280,10 @@ function ValidatorsTab({
           </div>
 
           {/* PoS Blockchain Section */}
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 border-2 border-blue-500 dark:border-blue-400 mb-8">
+          <div className="bg-white dark:bg-zinc-800 rounded-lg shadow-md p-6 border-2 border-blue-500 dark:border-blue-400 mb-8">
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-xl font-bold text-blue-700 dark:text-blue-400">PoS Blockchain</h3>
-              <div className="text-sm text-gray-600 dark:text-gray-300">
+              <div className="text-sm text-zinc-600 dark:text-zinc-300">
                 {blockchain.length} blocks • Pending block on right →
               </div>
             </div>
@@ -302,7 +312,7 @@ function ValidatorsTab({
                         {/* Block Header */}
                         <div className="flex items-center justify-between mb-2">
                           <div className="flex items-center space-x-2">
-                            <span className="font-bold text-lg text-gray-900 dark:text-white">Block {block.block}</span>
+                            <span className="font-bold text-lg text-zinc-900 dark:text-white">Block {block.block}</span>
                           </div>
                           <div className="flex flex-col items-end space-y-1">
                             <span className={`text-xs px-2 py-1 rounded-full font-medium ${
@@ -323,13 +333,13 @@ function ValidatorsTab({
                         </div>
 
                         {/* Validator */}
-                        <div className="text-sm text-gray-700 dark:text-gray-300 mb-2">
+                        <div className="text-sm text-zinc-700 dark:text-zinc-300 mb-2">
                           <strong>Proposer:</strong> {block.validator.split('(')[0]}
                         </div>
 
                         {/* Transactions */}
                         <div className="mb-2 flex-1">
-                          <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">
+                          <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
                             Transactions:
                           </label>
                           <textarea 
@@ -340,7 +350,7 @@ function ValidatorsTab({
                                 ? 'border-red-300 bg-red-50 text-red-800 dark:border-red-500 dark:bg-red-900/20 dark:text-red-300' 
                                 : block.isValid === 'unsigned'
                                 ? 'border-yellow-300 bg-yellow-50 text-yellow-800 dark:border-yellow-500 dark:bg-yellow-900/20 dark:text-yellow-300'
-                                : 'border-gray-300 bg-white dark:border-gray-600 dark:bg-gray-700 dark:text-white'
+                                : 'border-zinc-300 bg-white dark:border-zinc-600 dark:bg-zinc-700 dark:text-white'
                             }`}
                             placeholder="No transactions"
                           />
@@ -349,25 +359,25 @@ function ValidatorsTab({
                         {/* Hashes */}
                         <div className="space-y-2 mt-auto">
                           <div>
-                            <label className="block text-xs font-medium text-gray-700 dark:text-gray-300">Previous Hash:</label>
+                            <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300">Previous Hash:</label>
                             <div className={`text-xs font-mono break-all p-1 rounded overflow-auto max-h-16 ${
                               block.isValid === false && index > 0
                                 ? 'text-red-800 bg-red-100 border border-red-300 dark:text-red-300 dark:bg-red-900/20 dark:border-red-500'
                                 : block.isValid === 'unsigned' && index > 0
                                 ? 'text-yellow-800 bg-yellow-100 border border-yellow-300 dark:text-yellow-300 dark:bg-yellow-900/20 dark:border-yellow-500'
-                                : 'text-gray-600 bg-gray-100 dark:text-gray-300 dark:bg-gray-700'
+                                : 'text-zinc-600 bg-zinc-100 dark:text-zinc-300 dark:bg-zinc-700'
                             }`}>
                               {block.prevHash}
                             </div>
                           </div>
                           <div>
-                            <label className="block text-xs font-medium text-gray-700 dark:text-gray-300">Block Hash:</label>
+                            <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300">Block Hash:</label>
                             <div className={`text-xs font-mono break-all p-1 rounded overflow-auto max-h-16 ${
                               block.isValid === false
                                 ? 'text-red-800 bg-red-100 border border-red-300 dark:text-red-300 dark:bg-red-900/20 dark:border-red-500' 
                                 : block.isValid === 'unsigned'
                                 ? 'text-yellow-800 bg-yellow-100 border border-yellow-300 dark:text-yellow-300 dark:bg-yellow-900/20 dark:border-yellow-500'
-                                : 'text-gray-800 bg-blue-100 dark:text-blue-200 dark:bg-blue-900/20'
+                                : 'text-zinc-800 bg-blue-100 dark:text-blue-200 dark:bg-blue-900/20'
                             }`}>
                               {block.hash}
                             </div>
@@ -394,7 +404,7 @@ function ValidatorsTab({
                     
                     {/* Arrow between blocks */}
                     <div className="flex-shrink-0 px-2">
-                      <div className="text-gray-400 dark:text-gray-600">→</div>
+                      <div className="text-zinc-400 dark:text-zinc-600">→</div>
                     </div>
                   </div>
                 ))}
@@ -406,7 +416,7 @@ function ValidatorsTab({
                       {/* Block Header */}
                       <div className="flex items-center justify-between mb-2">
                         <div className="flex items-center space-x-2">
-                          <span className="font-bold text-lg text-gray-900 dark:text-white">Block {blockchain.length + 1}</span>
+                          <span className="font-bold text-lg text-zinc-900 dark:text-white">Block {blockchain.length + 1}</span>
                         </div>
                         <div className="flex flex-col items-end space-y-1">
                           <span className="text-xs px-2 py-1 rounded-full font-medium bg-orange-200 text-orange-800 dark:bg-orange-800 dark:text-orange-200">
@@ -417,11 +427,11 @@ function ValidatorsTab({
 
                       {/* Proposer Selection */}
                       <div className="mb-2">
-                        <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">Proposer: {selectedProposer ? selectedProposer.split('(')[0] : autoSelectedValidator.split('(')[0]}</label>
+                        <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">Proposer: {selectedProposer ? selectedProposer.split('(')[0] : autoSelectedValidator.split('(')[0]}</label>
                         <select
                           value={selectedProposer}
                           onChange={(e) => setSelectedProposer(e.target.value)}
-                          className="w-full p-1 border border-orange-300 dark:border-orange-500 rounded text-xs bg-orange-50 dark:bg-orange-900/20 text-gray-900 dark:text-white"
+                          className="w-full p-1 border border-orange-300 dark:border-orange-500 rounded text-xs bg-orange-50 dark:bg-orange-900/20 text-zinc-900 dark:text-white"
                         >
                           <option value="">Auto-select</option>
                           {validators.filter(v => v.isActive).map((validator, index) => (
@@ -434,7 +444,7 @@ function ValidatorsTab({
 
                       {/* Transaction Selection */}
                       <div className="mb-2 flex-1">
-                        <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">
+                        <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
                           Transactions:
                         </label>
                         <div className="w-full h-20 p-2 border border-orange-300 bg-orange-50 dark:border-orange-500 dark:bg-orange-900/20 rounded text-xs overflow-y-auto">
@@ -462,13 +472,13 @@ function ValidatorsTab({
                       {/* Hashes */}
                       <div className="space-y-2">
                         <div>
-                          <label className="block text-xs font-medium text-gray-700 dark:text-gray-300">Previous Hash:</label>
-                          <div className="text-xs font-mono break-all p-1 rounded overflow-auto max-h-16 text-gray-600 bg-gray-100 dark:text-gray-300 dark:bg-gray-700">
+                          <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300">Previous Hash:</label>
+                          <div className="text-xs font-mono break-all p-1 rounded overflow-auto max-h-16 text-zinc-600 bg-zinc-100 dark:text-zinc-300 dark:bg-zinc-700">
                             {blockchain.length > 0 ? blockchain[blockchain.length - 1].hash : '0x0000...'}
                           </div>
                         </div>
                         <div>
-                          <label className="block text-xs font-medium text-gray-700 dark:text-gray-300">Block Hash:</label>
+                          <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300">Block Hash:</label>
                           <div className="text-xs font-mono break-all p-1 rounded overflow-auto max-h-16 text-orange-800 bg-orange-100 border border-orange-300 dark:text-orange-300 dark:bg-orange-900/20 dark:border-orange-500">
                             {currentHash || 'Select transactions to calculate...'}
                           </div>
@@ -476,7 +486,7 @@ function ValidatorsTab({
                         <div>
                           {signature && (
                             <div>
-                              <label className="block text-xs font-medium text-gray-700 dark:text-gray-300">Signature:</label>
+                              <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300">Signature:</label>
                               <div className="text-xs font-mono break-all p-1 rounded overflow-auto max-h-16 text-orange-800 bg-orange-100 border border-orange-300 dark:text-orange-300 dark:bg-orange-900/20 dark:border-orange-500">
                                 Signed at {new Date(signature.timestamp).toLocaleTimeString()}
                               </div>
@@ -485,7 +495,7 @@ function ValidatorsTab({
                           <div className="pt-2">
                             <button
                               onClick={handleSignAndProposeBlock}
-                              disabled={pendingProposal || selectedTransactions.length === 0}
+                              disabled={pendingProposal !== null || selectedTransactions.length === 0}
                               className="w-full px-3 py-2 font-medium rounded transition-colors bg-orange-500 hover:bg-orange-600 disabled:bg-orange-300 text-white text-xs"
                             >
                               {pendingProposal 
@@ -503,7 +513,7 @@ function ValidatorsTab({
                 </div>
                 
                 {blockchain.length === 0 && (
-                  <div className="text-center text-gray-500 dark:text-gray-400 py-8 absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                  <div className="text-center text-zinc-500 dark:text-zinc-400 py-8 absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2">
                     No blocks in the blockchain yet. Use the pending block on the right to propose the first block!
                   </div>
                 )}
@@ -534,7 +544,9 @@ function ValidatorsTab({
                   {(() => {
                     const activeValidators = validators.filter(v => v.isActive);
                     const totalStake = activeValidators.reduce((sum, v) => sum + v.stake, 0);
-                    const allVotes = Object.values(validatorVotes || {});
+                    const allVotes = Object.values(validatorVotes || {}).filter(
+                      (v): v is Vote => v !== null
+                    );
                     const yesVotes = allVotes.filter(v => v.voteType === 'approve');
                     const noVotes = allVotes.filter(v => v.voteType === 'reject');
                     const yesStake = yesVotes.reduce((sum, v) => sum + v.stake, 0);
@@ -571,7 +583,7 @@ function ValidatorsTab({
           )}
 
           {/* Validators Section */}
-          <div className={`bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 mb-8 ${
+          <div className={`bg-white dark:bg-zinc-800 rounded-lg shadow-md p-6 mb-8 ${
             pendingProposal ? 'ring-2 ring-amber-400 ring-opacity-50 border-amber-300' : ''
           }`}>
             <div className="flex items-center justify-between mb-4">
@@ -587,20 +599,20 @@ function ValidatorsTab({
                 <div key={validatorIndex} className={`border-2 rounded-lg p-4 ${
                   validator.isActive 
                     ? 'border-green-300 dark:border-green-500 bg-green-50 dark:bg-green-900/20' 
-                    : 'border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700'
+                    : 'border-zinc-300 dark:border-zinc-600 bg-zinc-50 dark:bg-zinc-700'
                 }`}>
                   <div className="flex items-center justify-between mb-2">
                     <h4 className="font-medium dark:text-white">{validator.name}</h4>
                     <span className={`px-2 py-1 rounded text-xs font-medium ${
                       validator.isActive 
                         ? 'bg-green-200 dark:bg-green-800 text-green-800 dark:text-green-200' 
-                        : 'bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200'
+                        : 'bg-zinc-200 dark:bg-zinc-700 text-zinc-800 dark:text-zinc-200'
                     }`}>
                       {validator.isActive ? 'Active' : 'Inactive'}
                     </span>
                   </div>
                   
-                  <p className="text-sm text-gray-600 dark:text-gray-300 mb-2">
+                  <p className="text-sm text-zinc-600 dark:text-zinc-300 mb-2">
                     Stake: {validator.stake} ETH
                     {validator.stake < 32 && (
                       <span className="ml-2 text-xs text-red-600 dark:text-red-400 font-medium">
@@ -608,8 +620,8 @@ function ValidatorsTab({
                       </span>
                     )}
                   </p>
-                  <p className="text-sm text-gray-600 dark:text-gray-300 mb-2">Address: {validator.address}</p>
-                  <p className="text-sm text-gray-600 dark:text-gray-300 mb-2">
+                  <p className="text-sm text-zinc-600 dark:text-zinc-300 mb-2">Address: {validator.address}</p>
+                  <p className="text-sm text-zinc-600 dark:text-zinc-300 mb-2">
                     Attestation Power: {validator.isActive ? ((validator.stake / validators.filter(v => v.isActive).reduce((sum, v) => sum + v.stake, 0)) * 100).toFixed(1) : '0'}%
                   </p>
                   
@@ -620,7 +632,7 @@ function ValidatorsTab({
                         validator.isActive 
                           ? 'bg-yellow-500 hover:bg-yellow-600 text-white' 
                           : validator.stake < 32
-                          ? 'bg-gray-400 text-gray-700 cursor-not-allowed'
+                          ? 'bg-zinc-400 text-zinc-700 cursor-not-allowed'
                           : 'bg-green-500 hover:bg-green-600 text-white'
                       }`}
                       title={validator.isActive ? 'Temporarily stop validating (can reactivate later)' : validator.stake < 32 ? 'Insufficient stake - need 32 ETH minimum' : 'Start validating and earning rewards'}
@@ -630,7 +642,7 @@ function ValidatorsTab({
                     <button
                       onClick={() => handleWithdraw(validator.name, Math.min(32, validator.stake))}
                       disabled={validator.stake < 32}
-                      className="w-full px-3 py-2 bg-orange-500 hover:bg-orange-600 disabled:bg-gray-300 text-white text-sm rounded transition-colors"
+                      className="w-full px-3 py-2 bg-orange-500 hover:bg-orange-600 disabled:bg-zinc-300 text-white text-sm rounded transition-colors"
                       title="Withdraw 32 ETH (minimum stake amount)"
                     >
                       Withdraw 32 ETH
@@ -638,7 +650,7 @@ function ValidatorsTab({
                     <button
                       onClick={() => handleWithdraw(validator.name, validator.stake)}
                       disabled={validator.stake === 0}
-                      className="w-full px-3 py-2 bg-red-500 hover:bg-red-600 disabled:bg-gray-300 text-white text-sm rounded transition-colors"
+                      className="w-full px-3 py-2 bg-red-500 hover:bg-red-600 disabled:bg-zinc-300 text-white text-sm rounded transition-colors"
                       title="Permanently leave the network and withdraw all ETH (cannot be undone)"
                     >
                       Exit & Withdraw All
@@ -646,10 +658,12 @@ function ValidatorsTab({
                   </div>
 
                   {/* Voting Buttons - only show for active validators when there's a pending proposal */}
-                  {pendingProposal && validator.isActive && (
-                    <div className="mt-4 pt-4 border-t border-gray-200 dark:border-gray-600">
-                      <p className="text-xs text-gray-600 dark:text-gray-400 mb-2">Attest to proposal:</p>
-                      {!validatorVotes[validator.name] ? (
+                  {pendingProposal && validator.isActive && (() => {
+                    const vote = validatorVotes[validator.name];
+                    return (
+                    <div className="mt-4 pt-4 border-t border-zinc-200 dark:border-zinc-600">
+                      <p className="text-xs text-zinc-600 dark:text-zinc-400 mb-2">Attest to proposal:</p>
+                      {!vote ? (
                         <div className="grid grid-cols-2 gap-2">
                           <button
                             onClick={() => handleVoteBlock(validator.name, 'approve')}
@@ -666,23 +680,24 @@ function ValidatorsTab({
                         </div>
                       ) : (
                         <div className={`w-full py-2 px-3 text-xs font-medium rounded text-center ${
-                          validatorVotes[validator.name].voteType === 'approve'
+                          vote.voteType === 'approve'
                             ? 'bg-green-500 text-white'
                             : 'bg-red-500 text-white'
                         }`}>
-                          VOTED {validatorVotes[validator.name].voteType.toUpperCase()} ({validator.stake} ETH)
+                          VOTED {vote.voteType.toUpperCase()} ({validator.stake} ETH)
                         </div>
                       )}
                     </div>
-                  )}
+                    );
+                  })()}
                 </div>
               ))}
             </div>
           </div>
 
           {/* Become a Validator Section */}
-          <div className="mt-8 bg-white dark:bg-gray-800 rounded-lg shadow-md p-6">
-            <h3 className="text-xl font-bold mb-6 text-center text-gray-800 dark:text-white">Become a Validator</h3>
+          <div className="mt-8 bg-white dark:bg-zinc-800 rounded-lg shadow-md p-6">
+            <h3 className="text-xl font-bold mb-6 text-center text-zinc-800 dark:text-white">Become a Validator</h3>
             
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               {/* Create Additional Validator */}
@@ -690,19 +705,19 @@ function ValidatorsTab({
                 <h4 className="text-lg font-semibold mb-4 text-green-800 dark:text-green-300">Create Additional Validator</h4>
                 <div className="space-y-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-2">
                       Validator Name:
                     </label>
                     <input
                       type="text"
                       value={newValidatorName}
                       onChange={(e) => setNewValidatorName(e.target.value)}
-                      className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-green-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                      className="w-full p-3 border border-zinc-300 dark:border-zinc-600 rounded-md focus:ring-2 focus:ring-green-500 focus:border-transparent bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white"
                       placeholder="Enter validator name"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-2">
                       Initial Stake (ETH):
                     </label>
                     <input
@@ -712,14 +727,14 @@ function ValidatorsTab({
                       step="32"
                       value={newValidatorStake}
                       onChange={(e) => setNewValidatorStake(Math.max(32, Math.min(2048, parseInt(e.target.value) || 32)))}
-                      className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-green-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                      className="w-full p-3 border border-zinc-300 dark:border-zinc-600 rounded-md focus:ring-2 focus:ring-green-500 focus:border-transparent bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white"
                     />
-                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">Minimum: 32 ETH, Maximum: 2048 ETH</p>
+                    <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Minimum: 32 ETH, Maximum: 2048 ETH</p>
                   </div>
                   <button
                     onClick={handleAddValidator}
                     disabled={!newValidatorName}
-                    className="w-full bg-green-500 hover:bg-green-600 disabled:bg-gray-300 dark:disabled:bg-gray-600 text-white font-medium py-3 px-4 rounded-md transition-colors"
+                    className="w-full bg-green-500 hover:bg-green-600 disabled:bg-zinc-300 dark:disabled:bg-zinc-600 text-white font-medium py-3 px-4 rounded-md transition-colors"
                   >
                     Create Validator
                   </button>
@@ -731,13 +746,13 @@ function ValidatorsTab({
                 <h4 className="text-lg font-semibold mb-4 text-blue-800 dark:text-blue-300">Add Stake to Existing Validator</h4>
                 <div className="space-y-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-2">
                       Select Validator:
                     </label>
                     <select
                       value={selectedValidator}
                       onChange={(e) => setSelectedValidator(e.target.value)}
-                      className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                      className="w-full p-3 border border-zinc-300 dark:border-zinc-600 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white"
                     >
                       <option value="">Choose a validator</option>
                       {validators.filter(v => v.stake < 2048).map((validator, index) => (
@@ -748,7 +763,7 @@ function ValidatorsTab({
                     </select>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-2">
                       Additional Stake (ETH):
                     </label>
                     <input
@@ -761,16 +776,16 @@ function ValidatorsTab({
                         const maxAdd = selectedValidator ? 2048 - (validators.find(v => v.name === selectedValidator)?.stake || 0) : 2048;
                         setAdditionalStake(Math.max(32, Math.min(maxAdd, parseInt(e.target.value) || 32)));
                       }}
-                      className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                      className="w-full p-3 border border-zinc-300 dark:border-zinc-600 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white"
                     />
-                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                    <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
                       {selectedValidator ? `Can add up to ${2048 - (validators.find(v => v.name === selectedValidator)?.stake || 0)} ETH more` : 'Select a validator first'}
                     </p>
                   </div>
                   <button
                     onClick={handleAddStakeToValidator}
                     disabled={!selectedValidator || additionalStake <= 0}
-                    className="w-full bg-blue-500 hover:bg-blue-600 disabled:bg-gray-300 dark:disabled:bg-gray-600 text-white font-medium py-3 px-4 rounded-md transition-colors"
+                    className="w-full bg-blue-500 hover:bg-blue-600 disabled:bg-zinc-300 dark:disabled:bg-zinc-600 text-white font-medium py-3 px-4 rounded-md transition-colors"
                   >
                     Add Stake
                   </button>
